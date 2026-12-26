@@ -1,0 +1,18 @@
+{
+  "name": "KYSPC 주보·책자 — 코이노스영생장로교회",
+  "short_name": "주보·책자",
+  "description": "코이노스영생장로교회 디지털 서재 — 주보와 책자를 페이지를 넘기며 읽고, 목차·검색으로 찾고, PDF로 받아 보세요.",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#faf6ef",
+  "theme_color": "#0f1f3d",
+  "icons": [
+    { "src": "assets/icons/icon-96.png", "sizes": "96x96", "type": "image/png" },
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
