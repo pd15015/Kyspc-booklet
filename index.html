@@ -1,0 +1,2411 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>KYSPC 주보·책자 — 코이노스영생장로교회 디지털 서재</title>
+<meta name="description" content="코이노스영생장로교회(KYSPC) 주보와 책자를 페이지를 넘기며 읽는 디지털 서재. 목차·본문 검색·PDF 다운로드·공유.">
+<meta name="theme-color" content="#0f1f3d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="주보·책자">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy1:#0f1f3d; --navy2:#1b325c; --navy3:#0a1730;
+  --gold:#c9a252; --gold2:#e3c57e; --gold3:#f0ddaa;
+  --cream:#faf6ef; --cream2:#f3ecdd; --line:#e6dcc8;
+  --ink:#182236; --muted:#6b7488; --white:#fff;
+  --serif:'Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo',Georgia,serif;
+  --sans:'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --shadow:0 10px 30px rgba(15,31,61,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
+body.locked{overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+a{color:inherit}
+img{max-width:100%}
+[hidden]{display:none !important}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#cfc4ad;border-radius:8px}
+
+/* ───────── Library : Hero ───────── */
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(155deg,#0f1f3d 0%,#1b325c 55%,#122547 100%);
+  padding:18px 18px 34px;border-radius:0 0 30px 30px}
+.hero::before{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,162,82,.42),rgba(201,162,82,0) 68%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:-90px;bottom:-160px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(227,197,126,.18),rgba(227,197,126,0) 70%);pointer-events:none}
+.hero-inner{position:relative;max-width:1180px;margin:0 auto}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hero-logo{height:30px;width:auto;display:block}
+.hero-admin{border:1px solid rgba(227,197,126,.55);background:rgba(255,255,255,.06);color:var(--gold2);
+  font-size:12px;padding:6px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.hero-admin:hover{background:rgba(201,162,82,.18)}
+.hero-badge{display:inline-block;margin-top:26px;font-size:10.5px;letter-spacing:3px;color:var(--gold2);font-weight:700}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.18;margin:8px 0 6px;letter-spacing:-.5px}
+.hero-sub{margin:0;font-size:13.5px;color:rgba(232,238,250,.78);line-height:1.55}
+.hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn-gold{border:0;border-radius:14px;padding:12px 18px;font-weight:700;font-size:13.5px;color:#0f1f3d;
+  background:linear-gradient(135deg,#efd79a 0%,#c9a252 100%);box-shadow:0 8px 22px rgba(201,162,82,.35);
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(201,162,82,.45)}
+.btn-gold:disabled{opacity:.55;cursor:default;transform:none}
+.btn-outline-light{border:1px solid rgba(227,197,126,.55);background:transparent;color:var(--gold2);border-radius:14px;
+  padding:11px 16px;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+.btn-outline-light:hover{background:rgba(201,162,82,.14)}
+.hero-count{font-size:11.5px;color:rgba(232,238,250,.6);margin-left:2px}
+
+.banner-note{background:linear-gradient(90deg,#f6ecd2,#fbf5e4);border-bottom:1px solid var(--line);
+  color:#5a4a22;font-size:13px;padding:10px 18px;text-align:center;font-weight:500}
+.banner-note span{max-width:1180px;display:inline-block}
+
+/* ───────── Library : main ───────── */
+.lib-main{max-width:1180px;margin:0 auto;padding:20px 16px 56px}
+.featured{position:relative;background:#fff;border:1px solid #efe6d3;border-radius:22px;box-shadow:var(--shadow);
+  padding:16px;display:flex;gap:16px;align-items:stretch;overflow:hidden}
+.featured::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.f-cover{position:relative;flex:0 0 38%;max-width:220px;border-radius:12px;overflow:hidden;background:#0f1f3d;
+  box-shadow:0 14px 28px rgba(15,31,61,.28);aspect-ratio:3/4}
+.f-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover-ph{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(160deg,#1b325c,#0f1f3d);color:#fff;padding:12px;text-align:center}
+.no-img .cover-ph{display:flex}
+.ph-emoji{font-size:30px}
+.ph-title{font-family:var(--serif);font-size:12px;line-height:1.4;color:#f0ddaa;font-weight:700}
+.f-info{flex:1;min-width:0;display:flex;flex-direction:column}
+.f-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag-feat{background:var(--navy1);color:var(--gold2);font-size:10.5px;font-weight:700;letter-spacing:.5px;padding:4px 9px;border-radius:999px}
+.tag-cat{background:#f6ecd2;color:#7a5f20;font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:999px}
+.f-title{font-family:var(--serif);font-weight:900;font-size:21px;line-height:1.3;margin:10px 0 6px;letter-spacing:-.4px;color:var(--navy1)}
+.f-meta{font-size:12px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.f-desc{font-size:12.5px;color:#4a5468;line-height:1.6;margin:10px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.f-btns{margin-top:auto;padding-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.f-btns .btn-gold{padding:11px 16px}
+.btn-outline{border:1px solid #d8ccb2;background:#fff;color:var(--navy1);border-radius:14px;padding:10px 14px;font-size:12.5px;
+  font-weight:600;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn-outline:hover{background:#fbf7ee}
+
+.filter-bar{position:sticky;top:0;z-index:40;margin:18px -16px 0;padding:10px 16px;background:rgba(250,246,239,.93);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(230,220,200,.8);
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pills{display:flex;gap:7px;overflow-x:auto;flex:1;min-width:0;padding:2px 0;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;border:1px solid #d9cfba;background:#fff;color:#4a5468;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:500;white-space:nowrap;transition:all .15s}
+.pill:hover{border-color:var(--gold)}
+.pill.active{background:var(--navy1);border-color:var(--navy1);color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(15,31,61,.22)}
+.pill .cnt{font-size:10.5px;opacity:.65;margin-left:3px}
+.search-wrap{position:relative;flex:0 0 auto;width:220px;max-width:100%}
+.search-wrap input{width:100%;border:1px solid #d9cfba;background:#fff;border-radius:999px;padding:9px 14px 9px 34px;font-size:13px;color:var(--ink);outline:none}
+.search-wrap input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,82,.18)}
+.search-wrap .si{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.55;pointer-events:none}
+
+.sec-label{display:flex;align-items:center;gap:10px;margin:22px 2px 12px}
+.sec-label h2{font-family:var(--serif);font-size:16px;margin:0;color:var(--navy1);font-weight:700}
+.sec-label .line{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.sec-label .count{font-size:11.5px;color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{position:relative;background:#fff;border:1px solid #efe6d3;border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(15,31,61,.06);
+  cursor:pointer;transition:transform .18s,box-shadow .18s;text-align:left;padding:0;display:block;width:100%}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,31,61,.13)}
+.card .cover{position:relative;aspect-ratio:3/4;background:#0f1f3d;overflow:hidden}
+.card .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.card:hover .cover img{transform:scale(1.03)}
+.card .badge-cat{position:absolute;left:8px;top:8px;background:rgba(15,31,61,.86);color:var(--gold2);font-size:10px;font-weight:700;
+  padding:3px 8px;border-radius:999px;backdrop-filter:blur(3px)}
+.card .badge-feat{position:absolute;right:8px;top:8px;background:linear-gradient(135deg,#efd79a,#c9a252);color:#0f1f3d;font-size:10px;font-weight:700;
+  padding:3px 7px;border-radius:999px}
+.card .c-body{padding:10px 12px 13px}
+.card .c-title{font-size:13.5px;font-weight:700;color:var(--navy1);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+.card .c-meta{font-size:11.5px;color:var(--muted);margin-top:5px;display:flex;gap:8px;flex-wrap:wrap}
+
+.empty{background:#fff;border:1.5px dashed #d8cbb0;border-radius:22px;padding:44px 20px;text-align:center;box-shadow:var(--shadow)}
+.empty .e-icon{width:78px;height:78px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#1b325c,#0f1f3d);font-size:34px;box-shadow:0 10px 22px rgba(15,31,61,.25)}
+.empty h3{font-family:var(--serif);font-size:19px;margin:0 0 6px;color:var(--navy1)}
+.empty p{margin:0 auto 18px;font-size:13px;color:var(--muted);line-height:1.65;max-width:320px}
+.skeleton{background:linear-gradient(90deg,#eee7d8 25%,#f7f1e6 37%,#eee7d8 63%);background-size:400% 100%;animation:sk 1.3s ease infinite;border-radius:16px;height:210px}
+@keyframes sk{0%{background-position:100% 0}100%{background-position:-100% 0}}
+
+.foot{text-align:center;color:#98a0b2;font-size:11.5px;padding:28px 12px 34px;line-height:1.7}
+.foot b{color:#7a8496;font-weight:600}
+
+/* ───────── Reader overlay ───────── */
+.reader{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;color:#fff;
+  background:radial-gradient(1200px 600px at 50% 42%,#1c3663 0%,#0f1f3d 48%,#081226 100%)}
+.reader.show{display:flex}
+.rd-top{position:relative;z-index:5;display:flex;align-items:center;gap:8px;padding:9px 10px;
+  background:rgba(8,16,36,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(201,162,82,.25);flex-wrap:wrap}
+.rd-back{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid rgba(227,197,126,.4);background:rgba(255,255,255,.06);
+  color:var(--gold2);font-size:18px;display:flex;align-items:center;justify-content:center}
+.rd-back:hover{background:rgba(201,162,82,.2)}
+.rd-titles{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.rd-title{font-family:var(--serif);font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.2px}
+.rd-badge{font-size:11.5px;color:var(--gold2);font-weight:600;letter-spacing:.3px}
+.rd-actions{display:flex;gap:5px;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.rd-actions::-webkit-scrollbar{display:none}
+.rd-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(227,197,126,.34);background:rgba(255,255,255,.06);
+  color:#f2f0e9;border-radius:999px;padding:7px 11px;font-size:11.5px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}
+.rd-btn:hover{background:rgba(201,162,82,.2);border-color:var(--gold2)}
+.rd-btn .ic{font-size:13px;line-height:1}
+.rd-btn.active{background:var(--gold);color:#0f1f3d;border-color:var(--gold)}
+@media(max-width:719px){
+  .rd-actions{order:3;flex:1 0 100%;justify-content:space-between;padding-top:2px;gap:4px}
+  .rd-btn{padding:6px 8px;font-size:10.5px;gap:3px}
+  .rd-btn .ic{font-size:12px}
+  #rdEditBtn .lb{display:none}
+}
+@media(min-width:720px){
+  .rd-top{padding:10px 16px;gap:12px;flex-wrap:nowrap}
+  .rd-title{font-size:16px}
+  .rd-btn{padding:8px 13px;font-size:12.5px}
+}
+
+.rd-stage{position:relative;flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:10px 6px;
+  -webkit-overflow-scrolling:touch}
+.stage-inner{transform-origin:center center;transition:transform .18s ease;display:flex;align-items:center;justify-content:center;will-change:transform}
+.book-holder{position:relative;flex:0 0 auto}
+#bookHost{position:relative;box-shadow:0 24px 60px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.4);border-radius:2px;background:#fdfbf5}
+.book-root{position:relative;width:100%;height:100%}
+.book-root .stf__wrapper{position:relative;width:100%;height:100%;box-sizing:border-box}
+.book-root .stf__block{position:absolute;left:0;top:0;width:100%;height:100%;perspective:2000px}
+.book-root .stf__item{display:none;position:absolute;transform-style:preserve-3d;overflow:hidden;background:#fff}
+.book-root canvas.pg-canvas{display:block;position:absolute;left:0;top:0;width:100%;height:100%}
+.book-root .stf__outerShadow,.book-root .stf__innerShadow,.book-root .stf__hardShadow,.book-root .stf__hardInnerShadow{position:absolute;left:0;top:0;pointer-events:none}
+.spine{position:absolute;top:0;bottom:0;left:50%;width:28px;margin-left:-14px;pointer-events:none;z-index:60;
+  background:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.10) 40%,rgba(0,0,0,.24) 50%,rgba(0,0,0,.10) 60%,rgba(0,0,0,0) 100%)}
+.pg-num-tag{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(90,90,90,.55);pointer-events:none;font-family:var(--sans)}
+
+.rd-prep{position:absolute;right:12px;top:10px;z-index:20;background:rgba(8,16,36,.72);border:1px solid rgba(227,197,126,.35);
+  color:var(--gold2);font-size:11px;padding:5px 11px;border-radius:999px;pointer-events:none}
+.rd-loading{position:absolute;inset:0;z-index:70;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:rgba(8,16,36,.84);backdrop-filter:blur(4px)}
+.rd-loading.show{display:flex}
+.spinner{width:44px;height:44px;border-radius:50%;border:3px solid rgba(201,162,82,.25);border-top-color:var(--gold2);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rd-load-text{font-size:13px;color:#e9e3d3;letter-spacing:.2px}
+.rd-load-bar{width:180px;height:5px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden}
+.rd-load-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .2s}
+.rd-error{position:absolute;inset:0;z-index:75;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0c1932;padding:24px;text-align:center}
+.rd-error.show{display:flex}
+.rd-error .em{font-size:34px}
+.rd-error p{font-size:13px;color:#cfd6e4;max-width:320px;line-height:1.6;margin:0}
+
+.rd-bottom{position:relative;z-index:5;background:rgba(8,16,36,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-top:1px solid rgba(201,162,82,.25);padding:8px 10px 10px;display:flex;flex-direction:column;gap:6px}
+.rd-row{display:flex;align-items:center;gap:8px}
+.nav-btn{flex:0 0 auto;border:1px solid rgba(227,197,126,.35);background:rgba(255,255,255,.07);color:#f4f1e7;border-radius:12px;
+  padding:8px 12px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.nav-btn:hover{background:rgba(201,162,82,.22)}
+.nav-btn:disabled{opacity:.35}
+#pageSlider{flex:1;min-width:60px;accent-color:var(--gold);height:22px}
+.page-jump{display:flex;align-items:center;gap:4px;font-size:12px;color:#c8cede;white-space:nowrap}
+.page-jump input{width:44px;text-align:center;border:1px solid rgba(227,197,126,.35);background:rgba(255,255,255,.08);color:#fff;
+  border-radius:8px;padding:5px 4px;font-size:12.5px;outline:none}
+.page-jump input:focus{border-color:var(--gold2)}
+.zoom-box{display:flex;align-items:center;gap:4px;margin-left:auto}
+.zbtn{border:1px solid rgba(227,197,126,.3);background:rgba(255,255,255,.06);color:#f4f1e7;border-radius:9px;min-width:32px;height:30px;font-size:13px;padding:0 8px}
+.zbtn:hover{background:rgba(201,162,82,.22)}
+.zval{font-size:11px;color:var(--gold2);min-width:36px;text-align:center}
+
+/* ───────── Side panels (TOC · Thumbs · Search) ───────── */
+.side-panel{position:fixed;top:0;right:0;bottom:0;width:min(410px,94vw);z-index:130;background:var(--cream);color:var(--ink);
+  transform:translateX(106%);transition:transform .3s cubic-bezier(.22,.61,.36,1);display:flex;flex-direction:column;
+  box-shadow:-16px 0 44px rgba(0,0,0,.4)}
+.side-panel.open{transform:none}
+.sp-head{display:flex;align-items:center;gap:8px;padding:12px 12px 10px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sp-title{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--navy1);margin-right:auto}
+.sp-tabs{display:flex;background:#f1eadb;border-radius:999px;padding:3px}
+.sp-tab{border:0;background:transparent;color:#6b7488;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:600}
+.sp-tab.active{background:var(--navy1);color:#fff;box-shadow:0 3px 8px rgba(15,31,61,.25)}
+.sp-close{width:34px;height:34px;border-radius:50%;border:1px solid #ddd2bc;background:#fff;color:#5b6478;font-size:15px}
+.sp-close:hover{background:#f6f0e2}
+.sp-body{flex:1;overflow:auto;padding:12px 12px 26px;-webkit-overflow-scrolling:touch}
+.sp-hint{font-size:11.5px;color:var(--muted);margin:2px 4px 10px;line-height:1.5}
+
+.toc-item{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:1px solid #ece3d1;border-radius:13px;
+  padding:10px 11px;margin-bottom:8px;transition:border-color .15s,background .15s}
+.toc-item:hover{border-color:var(--gold)}
+.toc-item.active{border-color:var(--gold);background:#fff8e8;box-shadow:0 4px 12px rgba(201,162,82,.18)}
+.toc-num{flex:0 0 auto;min-width:38px;text-align:center;background:var(--navy1);color:var(--gold2);border-radius:9px;font-size:11.5px;font-weight:700;padding:4px 6px}
+.toc-item.active .toc-num{background:var(--gold);color:#0f1f3d}
+.toc-name{font-size:13.5px;font-weight:600;color:var(--navy1);line-height:1.35;word-break:keep-all}
+.toc-sub{font-size:10.5px;color:var(--muted);margin-top:2px;font-weight:400}
+.toc-item.outline .toc-name{font-weight:500;font-size:13px}
+.toc-divider{font-size:10.5px;letter-spacing:1.5px;color:#9a8a63;font-weight:700;margin:14px 4px 8px;display:flex;align-items:center;gap:8px}
+.toc-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.thumb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.thumb-btn{border:1.5px solid transparent;background:#fff;border-radius:8px;padding:4px;cursor:pointer;text-align:center;box-shadow:0 3px 10px rgba(15,31,61,.08)}
+.thumb-btn.active{border-color:var(--gold);box-shadow:0 5px 14px rgba(201,162,82,.3)}
+.thumb-btn canvas{width:100%;display:block;border-radius:4px;background:#f2eee4;aspect-ratio:3/4;object-fit:cover}
+.thumb-btn span{display:block;font-size:10.5px;color:var(--muted);margin-top:3px}
+
+.search-box{display:flex;gap:6px;margin-bottom:10px}
+.search-box input{flex:1;min-width:0;border:1px solid #d9cfba;border-radius:12px;padding:11px 12px;font-size:14px;background:#fff;outline:none;color:var(--ink)}
+.search-box input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,82,.18)}
+.search-box button{border:0;border-radius:12px;padding:0 15px;background:var(--navy1);color:#fff;font-weight:700;font-size:13px}
+.search-progress{font-size:11.5px;color:#8a7a55;margin:0 4px 10px;min-height:16px}
+.sr-item{width:100%;display:block;text-align:left;background:#fff;border:1px solid #ece3d1;border-radius:13px;padding:10px 12px;margin-bottom:8px}
+.sr-item:hover{border-color:var(--gold);background:#fffaf0}
+.sr-top{display:flex;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap}
+.sr-page{background:var(--navy1);color:var(--gold2);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px}
+.sr-chap{font-size:10.5px;color:var(--muted)}
+.sr-cnt{font-size:10px;color:#a08b5c;margin-left:auto}
+.sr-snip{font-size:12.8px;line-height:1.6;color:#333c4e;word-break:break-all}
+.sr-snip mark{background:#ffe7a3;color:#0f1f3d;padding:0 2px;border-radius:3px;font-weight:600}
+.sr-empty{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 10px;line-height:1.6}
+
+.panel-backdrop{position:fixed;inset:0;background:rgba(6,12,26,.5);z-index:125;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.panel-backdrop.show{opacity:1;visibility:visible}
+.panel-backdrop.admin{z-index:145}
+.panel-backdrop.modal{z-index:190}
+
+/* ───────── Admin drawer ───────── */
+.admin-drawer{z-index:150;width:min(470px,100vw);background:var(--cream)}
+.ad-head{background:linear-gradient(150deg,#0f1f3d,#1b325c);color:#fff;padding:14px 14px 12px;display:flex;align-items:center;gap:8px}
+.ad-head h3{font-family:var(--serif);font-size:16px;margin:0;margin-right:auto;display:flex;align-items:center;gap:8px}
+.ad-head .ad-badge{font-size:10px;background:rgba(201,162,82,.25);color:var(--gold2);padding:3px 8px;border-radius:999px;font-weight:700}
+.ad-head button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(227,197,126,.4);background:rgba(255,255,255,.07);color:var(--gold2);font-size:14px}
+.ad-tabs{display:flex;background:#fff;border-bottom:1px solid var(--line)}
+.ad-tab{flex:1;border:0;background:transparent;padding:12px 6px 10px;font-size:13px;font-weight:600;color:#7b8396;border-bottom:3px solid transparent}
+.ad-tab.active{color:var(--navy1);border-bottom-color:var(--gold)}
+.ad-body{flex:1;overflow:auto;padding:14px 14px 34px;-webkit-overflow-scrolling:touch}
+.ad-pane{display:none}
+.ad-pane.active{display:block}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11.5px;font-weight:700;color:#7a6c4e;margin-bottom:5px;letter-spacing:.2px}
+.field input[type=text],.field input[type=date],.field input[type=number],.field select,.field textarea{width:100%;border:1px solid #d9cfba;border-radius:11px;padding:10px 12px;font-size:13.5px;background:#fff;color:var(--ink);outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,82,.16)}
+.field textarea{min-height:66px;resize:vertical;line-height:1.55}
+.field-row{display:flex;gap:10px}
+.field-row .field{flex:1;min-width:0}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #e6dcc8;border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.toggle-row .tl{font-size:13px;font-weight:600;color:var(--navy1)}
+.toggle-row .ts{font-size:11px;color:var(--muted)}
+.switch{position:relative;width:46px;height:26px;flex:0 0 auto}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;background:#d8cdb6;border-radius:999px;transition:.2s;cursor:pointer}
+.switch span::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 2px 5px rgba(0,0,0,.2)}
+.switch input:checked + span{background:var(--gold)}
+.switch input:checked + span::after{transform:translateX(20px)}
+
+.dropzone{border:2px dashed #d2c4a4;border-radius:16px;background:#fffdf7;padding:20px 14px;text-align:center;margin-bottom:12px;cursor:pointer;transition:border-color .15s,background .15s}
+.dropzone:hover,.dropzone.drag{border-color:var(--gold);background:#fff8e8}
+.dropzone .dz-ic{font-size:28px}
+.dropzone .dz-t{font-size:13.5px;font-weight:700;color:var(--navy1);margin-top:4px}
+.dropzone .dz-s{font-size:11.5px;color:var(--muted);margin-top:3px}
+.up-preview{display:flex;gap:12px;background:#fff;border:1px solid #ece3d1;border-radius:14px;padding:10px;margin-bottom:12px}
+.up-preview .up-cover{width:78px;flex:0 0 78px;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#0f1f3d}
+.up-preview .up-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.up-preview .up-info{flex:1;min-width:0;font-size:12px;color:var(--muted);line-height:1.6}
+.up-preview .up-info b{display:block;color:var(--navy1);font-size:13px;word-break:break-all;margin-bottom:3px}
+.toc-edit-row{display:flex;gap:6px;margin-bottom:6px;align-items:center}
+.toc-edit-row .toc-t{flex:1;min-width:0;border:1px solid #d9cfba;border-radius:10px;padding:8px 10px;font-size:12.5px;background:#fff}
+.toc-edit-row .toc-p{width:58px;flex:0 0 58px;border:1px solid #d9cfba;border-radius:10px;padding:8px 4px;font-size:12.5px;text-align:center;background:#fff}
+.toc-edit-row .toc-del{flex:0 0 34px;width:34px;height:34px;border:1px solid #e3c9c9;background:#fff;color:#b45;border-radius:10px;font-size:12px}
+.add-row-btn{width:100%;border:1px dashed #cdbf9f;background:transparent;color:#7a6c4e;border-radius:11px;padding:8px;font-size:12.5px;font-weight:600;margin-bottom:12px}
+.add-row-btn:hover{background:#fff7e6}
+.btn-gold.full,.btn-ghost.full{width:100%;justify-content:center}
+.btn-ghost{border:1px solid #cfc3a8;background:#fff;color:var(--navy1);border-radius:13px;padding:11px 14px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px;justify-content:center;text-decoration:none}
+.btn-ghost:hover{background:#fbf6ea}
+.btn-danger{border:1px solid #e4c1c1;background:#fff;color:#a23b3b;border-radius:11px;padding:8px 12px;font-size:12px;font-weight:600}
+.btn-danger:hover{background:#fdf0f0}
+.btn-sm{border:1px solid #d5c9af;background:#fff;color:var(--navy1);border-radius:10px;padding:7px 10px;font-size:11.5px;font-weight:600}
+.btn-sm:hover{background:#fbf5e7}
+.btn-sm.on{background:var(--navy1);color:var(--gold2);border-color:var(--navy1)}
+.row-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.progress{height:9px;border-radius:999px;background:#e8dfcb;overflow:hidden;margin:10px 0 6px;display:none}
+.progress.show{display:block}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#efd79a,#c9a252);transition:width .25s}
+.prog-text{font-size:11.5px;color:#8a7a55;text-align:center;min-height:16px}
+.ad-msg{font-size:12.5px;border-radius:11px;padding:9px 12px;margin-top:10px;line-height:1.5;display:none}
+.ad-msg.show{display:block}
+.ad-msg.err{background:#fdeeee;color:#a23b3b;border:1px solid #f0cccc}
+.ad-msg.ok{background:#eef7ee;color:#2b6b3b;border:1px solid #cbe3cf}
+
+.mg-tools{display:flex;gap:8px;margin-bottom:12px}
+.mg-tools > *{flex:1}
+.mg-item{display:flex;gap:10px;background:#fff;border:1px solid #ece3d1;border-radius:14px;padding:10px;margin-bottom:9px}
+.mg-cover{width:50px;flex:0 0 50px;aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:linear-gradient(160deg,#1b325c,#0f1f3d)}
+.mg-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.mg-info{flex:1;min-width:0}
+.mg-title{font-size:13px;font-weight:700;color:var(--navy1);line-height:1.35;word-break:keep-all}
+.mg-meta{font-size:11px;color:var(--muted);margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{font-size:10px;padding:2px 7px;border-radius:999px;background:#f4edda;color:#7a5f20;font-weight:600}
+.chip.gold{background:var(--gold);color:#0f1f3d}
+.chip.hid{background:#eee;color:#777}
+
+/* ───────── Modals ───────── */
+.modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(7,14,30,.62);backdrop-filter:blur(3px)}
+.modal.open{display:flex}
+.modal-card{background:var(--cream);border-radius:22px;padding:22px 20px;width:min(360px,92vw);box-shadow:0 30px 70px rgba(0,0,0,.45);text-align:center}
+.modal-card.wide{width:min(540px,94vw);max-height:88vh;overflow:auto;text-align:left;padding:18px 16px}
+.modal-ic{width:56px;height:56px;margin:0 auto 10px;border-radius:16px;background:linear-gradient(150deg,#1b325c,#0f1f3d);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 8px 18px rgba(15,31,61,.3)}
+.modal-card h3{font-family:var(--serif);font-size:18px;margin:0 0 4px;color:var(--navy1)}
+.modal-card p{font-size:12.5px;color:var(--muted);margin:0 0 14px;line-height:1.55}
+#pinInput{width:100%;border:1px solid #d9cfba;border-radius:14px;padding:12px;text-align:center;font-size:24px;letter-spacing:9px;background:#fff;outline:none;color:var(--navy1);font-weight:700}
+#pinInput:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,82,.2)}
+.modal-err{color:#b23b3b;font-size:12px;margin-top:8px;min-height:16px}
+.modal-btns{display:flex;gap:8px;margin-top:14px}
+.modal-btns > *{flex:1}
+.edit-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.edit-head h3{flex:1;margin:0;font-family:var(--serif);font-size:17px;color:var(--navy1)}
+
+/* ───────── Toast ───────── */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(18px);z-index:400;background:#0f1f3d;color:#fff;
+  border:1px solid rgba(201,162,82,.55);border-radius:999px;padding:10px 20px;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,.35);
+  opacity:0;visibility:hidden;transition:all .25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:480px){
+  .hero h1{font-size:26px}
+  .featured{padding:13px;gap:12px}
+  .f-cover{flex-basis:36%}
+  .f-title{font-size:18px}
+  .search-wrap{width:100%}
+  .f-desc{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ═════════ Library (home) ═════════ -->
+<div id="app">
+  <header class="hero" id="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <img class="hero-logo" src="assets/kyspc-logo.png" alt="KYSPC 코이노스영생장로교회">
+        <button class="hero-admin" id="adminHeaderBtn" type="button">🔐 관리자</button>
+      </div>
+      <div class="hero-badge">KYSPC DIGITAL LIBRARY</div>
+      <h1 id="libTitle">KYSPC 주보·책자</h1>
+      <p class="hero-sub" id="libSubtitle">코이노스영생장로교회 디지털 서재</p>
+      <div class="hero-actions">
+        <button class="btn-gold" id="adminQuickBtn" type="button">⬆️ 관리자 올리기</button>
+        <span class="hero-count" id="heroCount"></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="banner-note" id="bannerNote" hidden><span></span></div>
+
+  <main class="lib-main">
+    <section id="featured" hidden></section>
+
+    <div class="filter-bar" id="filterBar">
+      <div class="pills" id="filterPills"></div>
+      <div class="search-wrap">
+        <span class="si">🔍</span>
+        <input id="libSearch" type="search" placeholder="서재에서 찾기 (제목·설명)" autocomplete="off" aria-label="서재 검색">
+      </div>
+    </div>
+
+    <div class="sec-label">
+      <h2 id="shelfTitle">서재 책꽂이</h2>
+      <span class="count" id="shelfCount"></span>
+      <div class="line"></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div id="emptyState" hidden></div>
+
+    <footer class="foot">
+      <b>코이노스영생장로교회 · KYSPC</b><br>
+      주보와 책자를 언제 어디서나 — 디지털 서재
+    </footer>
+  </main>
+</div>
+
+<!-- ═════════ Reader overlay ═════════ -->
+<section class="reader" id="reader" aria-label="플립북 리더">
+  <div class="rd-top">
+    <button class="rd-back" id="rdBack" type="button" aria-label="서재로 돌아가기" title="서재로">←</button>
+    <div class="rd-titles">
+      <div class="rd-title" id="rdTitle">—</div>
+      <div class="rd-badge" id="pageBadge">1 / 1</div>
+    </div>
+    <div class="rd-actions">
+      <button class="rd-btn" id="btnToc" type="button" aria-label="목차"><span class="ic">☰</span><span class="lb">목차</span></button>
+      <button class="rd-btn" id="btnSearch" type="button" aria-label="검색"><span class="ic">🔍</span><span class="lb">검색</span></button>
+      <a class="rd-btn" id="btnDownload" href="#" target="_blank" rel="noopener" aria-label="다운로드"><span class="ic">⬇️</span><span class="lb">다운로드</span></a>
+      <button class="rd-btn" id="btnShare" type="button" aria-label="공유"><span class="ic">📤</span><span class="lb">공유</span></button>
+      <button class="rd-btn" id="btnFull" type="button" aria-label="전체화면"><span class="ic">⛶</span><span class="lb">전체화면</span></button>
+      <button class="rd-btn" id="rdEditBtn" type="button" aria-label="관리 편집" hidden><span class="ic">✏️</span><span class="lb">편집</span></button>
+    </div>
+  </div>
+
+  <div class="rd-stage" id="rdStage">
+    <div class="stage-inner" id="stageInner">
+      <div class="book-holder">
+        <div id="bookHost"></div>
+        <div class="spine" id="spine" hidden></div>
+      </div>
+    </div>
+    <div class="rd-prep" id="rdPrep" hidden></div>
+    <div class="rd-loading" id="rdLoading">
+      <div class="spinner"></div>
+      <div class="rd-load-text" id="rdLoadingText">불러오는 중…</div>
+      <div class="rd-load-bar"><i id="rdLoadBar"></i></div>
+    </div>
+    <div class="rd-error" id="rdError">
+      <div class="em">📕</div>
+      <p id="rdErrorText">책을 불러오지 못했습니다.</p>
+      <button class="btn-gold" id="rdRetry" type="button">다시 시도</button>
+    </div>
+  </div>
+
+  <div class="rd-bottom">
+    <div class="rd-row">
+      <button class="nav-btn" id="rdPrev" type="button" aria-label="이전 페이지">‹ 이전</button>
+      <input id="pageSlider" type="range" min="1" max="1" value="1" step="1" aria-label="페이지 이동">
+      <button class="nav-btn" id="rdNext" type="button" aria-label="다음 페이지">다음 ›</button>
+    </div>
+    <div class="rd-row">
+      <div class="page-jump">
+        <input id="pageInput" type="number" min="1" value="1" aria-label="페이지 번호"> <span>/ <span id="pageTotal">1</span></span>
+      </div>
+      <div class="zoom-box">
+        <button class="zbtn" id="zoomOut" type="button" aria-label="축소">−</button>
+        <span class="zval" id="zoomVal">100%</span>
+        <button class="zbtn" id="zoomIn" type="button" aria-label="확대">＋</button>
+        <button class="zbtn" id="zoomFit" type="button" aria-label="맞춤">맞춤</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ Side panels ═════════ -->
+<div class="panel-backdrop" id="panelBackdrop"></div>
+
+<aside class="side-panel" id="sideDrawer" aria-label="목차와 미리보기">
+  <div class="sp-head">
+    <div class="sp-tabs">
+      <button class="sp-tab active" id="tabToc" type="button">목차</button>
+      <button class="sp-tab" id="tabThumbs" type="button">페이지 미리보기</button>
+    </div>
+    <button class="sp-close" id="sideClose" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="sp-body" id="tocPane">
+    <div id="tocList"></div>
+  </div>
+  <div class="sp-body" id="thumbPane" hidden>
+    <div class="sp-hint">페이지를 눌러 바로 이동하세요.</div>
+    <div class="thumb-grid" id="thumbGrid"></div>
+  </div>
+</aside>
+
+<aside class="side-panel" id="searchPanel" aria-label="본문 검색">
+  <div class="sp-head">
+    <div class="sp-title">🔍 본문 검색</div>
+    <button class="sp-close" id="searchClose" type="button" aria-label="검색 닫기">✕</button>
+  </div>
+  <div class="sp-body">
+    <div class="search-box">
+      <input id="searchInput" type="search" placeholder="성경 구절·단어·제목 검색 (한글/English)" autocomplete="off" aria-label="본문 검색어">
+      <button id="searchBtn" type="button">찾기</button>
+    </div>
+    <div class="search-progress" id="searchProgress"></div>
+    <div id="searchResults"></div>
+  </div>
+</aside>
+
+<!-- ═════════ Admin drawer ═════════ -->
+<div class="panel-backdrop admin" id="adminBackdrop"></div>
+<aside class="admin-drawer side-panel" id="adminDrawer" aria-label="관리자">
+  <div class="ad-head">
+    <h3>🔐 관리자 <span class="ad-badge">PIN</span></h3>
+    <button id="adLock" type="button" aria-label="관리자 잠금" title="관리자 잠금">🔓</button>
+    <button id="adClose" type="button" aria-label="관리자 닫기">✕</button>
+  </div>
+  <div class="ad-tabs">
+    <button class="ad-tab active" data-tab="up" type="button">⬆️ PDF 올리기</button>
+    <button class="ad-tab" data-tab="manage" type="button">🗂 관리</button>
+    <button class="ad-tab" data-tab="settings" type="button">⚙️ 설정</button>
+  </div>
+
+  <div class="ad-body">
+    <!-- Upload pane -->
+    <div class="ad-pane active" id="paneUp">
+      <input type="file" id="pdfFile" accept="application/pdf,.pdf" hidden>
+      <div class="dropzone" id="dropZone" role="button" tabindex="0">
+        <div class="dz-ic">📄</div>
+        <div class="dz-t">주보·책자 PDF를 선택하세요</div>
+        <div class="dz-s">눌러서 고르거나 여기로 끌어다 놓으세요 · 30MB 이하</div>
+      </div>
+      <div id="upMsg" class="ad-msg"></div>
+
+      <div id="upPreview" hidden>
+        <div class="up-preview">
+          <div class="up-cover"><img id="upCoverImg" alt="표지 미리보기"></div>
+          <div class="up-info"><b id="upFileName"></b><span id="upFileMeta"></span></div>
+        </div>
+
+        <div class="field">
+          <label for="upTitle">제목</label>
+          <input type="text" id="upTitle" placeholder="예) 2026년 12월 27일 주일 주보" maxlength="140">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="upCategory">분류</label>
+            <select id="upCategory">
+              <option>주보</option><option>책자</option><option>보고서</option><option>수련회</option><option>기타</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="upDate">날짜</label>
+            <input type="date" id="upDate">
+          </div>
+        </div>
+        <div class="field">
+          <label for="upDesc">설명 (선택)</label>
+          <textarea id="upDesc" placeholder="이 주보/책자에 대한 짧은 소개" maxlength="600"></textarea>
+        </div>
+        <div class="toggle-row">
+          <div><div class="tl">최신 대표</div><div class="ts">서재 맨 위의 대표 카드로 크게 보여 줍니다</div></div>
+          <label class="switch"><input type="checkbox" id="upFeatured" aria-label="최신 대표"><span></span></label>
+        </div>
+        <div class="field">
+          <label>목차 (PDF 책갈피에서 자동으로 채웠어요 · 고치거나 추가 가능)</label>
+          <div id="upTocRows"></div>
+          <button type="button" class="add-row-btn" id="upTocAdd">＋ 목차 항목 추가</button>
+        </div>
+
+        <div class="progress" id="upProgress"><i id="upProgressBar"></i></div>
+        <div class="prog-text" id="upProgText"></div>
+        <button type="button" class="btn-gold full" id="upSubmit">⬆️ 서재에 올리기</button>
+        <div style="height:8px"></div>
+        <button type="button" class="btn-ghost full" id="upReset">다른 PDF 고르기</button>
+      </div>
+    </div>
+
+    <!-- Manage pane -->
+    <div class="ad-pane" id="paneManage">
+      <div class="mg-tools">
+        <a class="btn-ghost" id="btnFolder" href="#" target="_blank" rel="noopener">📂 드라이브 폴더</a>
+        <button class="btn-ghost" id="btnSync" type="button">🔄 드라이브 동기화</button>
+      </div>
+      <div class="sp-hint" id="mgHint">올라간 주보·책자를 편집하거나 삭제할 수 있습니다.</div>
+      <div id="mgList"></div>
+    </div>
+
+    <!-- Settings pane -->
+    <div class="ad-pane" id="paneSettings">
+      <div class="field">
+        <label for="stTitle">서재 제목</label>
+        <input type="text" id="stTitle" maxlength="60">
+      </div>
+      <div class="field">
+        <label for="stSubtitle">부제</label>
+        <input type="text" id="stSubtitle" maxlength="80">
+      </div>
+      <div class="field">
+        <label for="stBanner">상단 공지 띠 (비우면 숨김)</label>
+        <textarea id="stBanner" maxlength="300" placeholder="예) 이번 주 주보가 새로 올라왔습니다"></textarea>
+      </div>
+      <button type="button" class="btn-gold full" id="stSave">💾 설정 저장</button>
+      <div id="stMsg" class="ad-msg"></div>
+      <div style="height:14px"></div>
+      <button type="button" class="btn-ghost full" id="stLock">🔒 관리자 잠금</button>
+    </div>
+  </div>
+</aside>
+
+<!-- ═════════ Modals ═════════ -->
+<div class="modal" id="pinModal" role="dialog" aria-modal="true" aria-label="관리자 PIN">
+  <div class="modal-card">
+    <div class="modal-ic">🔐</div>
+    <h3>관리자 확인</h3>
+    <p>주보·책자를 올리고 관리하려면<br>관리자 PIN을 입력해 주세요.</p>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="•••••" autocomplete="off">
+    <div class="modal-err" id="pinErr"></div>
+    <div class="modal-btns">
+      <button class="btn-ghost" id="pinCancel" type="button">취소</button>
+      <button class="btn-gold" id="pinOk" type="button">확인</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-ic">🗑️</div>
+    <h3 id="cfTitle">삭제할까요?</h3>
+    <p id="cfMsg">이 작업은 되돌릴 수 없습니다.</p>
+    <div class="modal-btns">
+      <button class="btn-ghost" id="cfCancel" type="button">취소</button>
+      <button class="btn-danger" id="cfOk" type="button" style="padding:11px 14px;font-size:13px">삭제</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="editModal" role="dialog" aria-modal="true" aria-label="책 편집">
+  <div class="modal-card wide">
+    <div class="edit-head">
+      <h3>✏️ 책 편집</h3>
+      <button class="sp-close" id="edClose" type="button" aria-label="편집 닫기">✕</button>
+    </div>
+    <div class="field">
+      <label for="edTitle">제목</label>
+      <input type="text" id="edTitle" maxlength="140">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="edCategory">분류</label>
+        <select id="edCategory">
+          <option>주보</option><option>책자</option><option>보고서</option><option>수련회</option><option>기타</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="edDate">날짜</label>
+        <input type="date" id="edDate">
+      </div>
+    </div>
+    <div class="field">
+      <label for="edDesc">설명</label>
+      <textarea id="edDesc" maxlength="600"></textarea>
+    </div>
+    <div class="toggle-row">
+      <div><div class="tl">최신 대표</div><div class="ts">맨 위 대표 카드로 보여 줍니다</div></div>
+      <label class="switch"><input type="checkbox" id="edFeatured" aria-label="최신 대표"><span></span></label>
+    </div>
+    <div class="field">
+      <label>목차</label>
+      <div id="edTocRows"></div>
+      <button type="button" class="add-row-btn" id="edTocAdd">＋ 목차 항목 추가</button>
+    </div>
+    <div id="edMsg" class="ad-msg"></div>
+    <div class="modal-btns">
+      <button class="btn-ghost" id="edCancel" type="button">취소</button>
+      <button class="btn-gold" id="edSave" type="button">💾 저장</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script id="app">
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════════
+   KYSPC 주보·책자 플립북 — 프론트엔드 스크립트
+   ═══════════════════════════════════════════════════════════════ */
+
+const API = 'https://script.google.com/macros/s/AKfycbwUILOHvwxXPcuv2pKBXBxrAGB4tvJnXWRXrMfQw6uSx98Q4ca-YBPzwo_m237ZzDYF/exec';
+const PDFJS_BASE = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/';
+const CMAP_URL = PDFJS_BASE + 'cmaps/';
+const STD_FONTS = PDFJS_BASE + 'standard_fonts/';
+const CATS = ['전체', '주보', '책자', '보고서', '수련회', '기타'];
+const STORE_PIN = 'kyspc_booklet_pin_v1';
+const MAX_PDF_BYTES = 30 * 1024 * 1024;
+const SINGLE_UPLOAD_LIMIT = (typeof window.__BOOKLET_SINGLE_LIMIT === 'number') ? window.__BOOKLET_SINGLE_LIMIT : 4 * 1024 * 1024;
+const WD = ['주일', '월', '화', '수', '목', '금', '토'];
+
+try {
+  if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'build/pdf.worker.min.js';
+} catch (e) {}
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const S = {
+  settings: {}, books: [], allBooks: [], filter: '전체', q: '',
+  admin: false, pin: '', adminTab: 'up', folderUrl: '',
+  // reader
+  book: null, pdfDoc: null, numPages: 0, aspect: 0.7071, outline: [],
+  page: 1, mode: 'single', zoom: 1, pageW: 0, pageH: 0,
+  flip: null, pageEls: [], rendered: [], buildGen: 0,
+  toc: [], textIndex: null, textIndexPromise: null,
+  searchResults: null, searchSeq: 0,
+  drawerTab: 'toc', thumbsBuiltFor: null,
+  pdfCache: new Map(),
+  pendingAdminTab: 'up',
+};
+let editBookId = null;
+let confirmResolve = null;
+let toastTimer = null;
+let resizeTimer = null;
+const draft = { file: null, pageCount: 0, cover: '' };
+
+/* ─────────────────────────  유틸  ───────────────────────── */
+
+function toast(msg) {
+  const t = $('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function fmtDateLong(d) {
+  if (!d) return '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d);
+  if (!m) return d;
+  const dt = new Date(+m[1], +m[2] - 1, +m[3]);
+  return m[1] + '.' + m[2] + '.' + m[3] + ' (' + WD[dt.getDay()] + ')';
+}
+function fmtDateShort(d) {
+  if (!d) return '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d);
+  return m ? m[1] + '.' + m[2] + '.' + m[3] : d;
+}
+function todayISO() {
+  const n = new Date();
+  return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+}
+function fmtBytes(n) {
+  n = Number(n) || 0;
+  if (n < 1024) return n + ' B';
+  if (n < 1024 * 1024) return (n / 1024).toFixed(0) + ' KB';
+  return (n / 1024 / 1024).toFixed(1) + ' MB';
+}
+function b64ToU8(b64) {
+  const bin = atob(b64);
+  const len = bin.length;
+  const u8 = new Uint8Array(len);
+  for (let i = 0; i < len; i++) u8[i] = bin.charCodeAt(i);
+  return u8;
+}
+function u8ToB64(u8) {
+  let out = '';
+  const CH = 0x8000;
+  for (let i = 0; i < u8.length; i += CH) {
+    out += String.fromCharCode.apply(null, u8.subarray(i, Math.min(u8.length, i + CH)));
+  }
+  return btoa(out);
+}
+
+/* ─────────────────────────  API  ───────────────────────── */
+
+async function fetchJson(url, timeout) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeout || 22000);
+  try {
+    const res = await fetch(url, { method: 'GET', signal: ctrl.signal, cache: 'no-store', redirect: 'follow' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const txt = await res.text();
+    let d;
+    try { d = JSON.parse(txt); } catch (e) { throw new Error('bad json'); }
+    return d;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function jsonp(url, timeout) {
+  return new Promise((resolve, reject) => {
+    const cb = '__kyspcBookletCb' + Math.floor(Math.random() * 1e9);
+    const s = document.createElement('script');
+    let done = false;
+    const cleanup = () => { try { delete window[cb]; } catch (e) {} if (s.parentNode) s.parentNode.removeChild(s); };
+    const timer = setTimeout(() => { if (done) return; done = true; cleanup(); reject(new Error('timeout')); }, timeout || 26000);
+    window[cb] = (data) => { if (done) return; done = true; clearTimeout(timer); cleanup(); resolve(data); };
+    s.src = url + (url.indexOf('?') >= 0 ? '&' : '?') + 'callback=' + cb;
+    s.onerror = () => { if (done) return; done = true; clearTimeout(timer); cleanup(); reject(new Error('jsonp error')); };
+    document.head.appendChild(s);
+  });
+}
+
+async function apiGet(params, opts) {
+  opts = opts || {};
+  const parts = [];
+  Object.keys(params).forEach((k) => {
+    if (params[k] === undefined || params[k] === null || params[k] === '') return;
+    parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
+  });
+  const url = API + '?' + parts.join('&');
+  try {
+    return await fetchJson(url, opts.timeout || 22000);
+  } catch (e1) {
+    try { return await jsonp(url, opts.timeout || 26000); }
+    catch (e2) { return await fetchJson(url, opts.timeout || 22000); }
+  }
+}
+
+async function apiPost(payload, opts) {
+  opts = opts || {};
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), opts.timeout || 40000);
+  try {
+    const res = await fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow',
+      cache: 'no-store',
+      signal: ctrl.signal,
+    });
+    const txt = await res.text();
+    let d;
+    try { d = JSON.parse(txt); } catch (e) { throw new Error('서버 응답을 해석할 수 없습니다.'); }
+    return d;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/* ─────────────────────────  Library  ───────────────────────── */
+
+async function fetchList() {
+  const params = { api: 'list' };
+  if (S.admin && S.pin) { params.pin = S.pin; params.includeHidden = '1'; }
+  const d = await apiGet(params);
+  if (!d || !d.ok) throw new Error((d && d.error) || '서재를 불러오지 못했습니다.');
+  S.settings = d.settings || {};
+  S.allBooks = d.books || [];
+  S.books = S.allBooks.filter((b) => !b.hidden);
+  S.folderUrl = (d.meta && d.meta.folderUrl) || '';
+  if (S.admin && d.meta && d.meta.isAdmin === false) {
+    S.admin = false; S.pin = '';
+    try { localStorage.removeItem(STORE_PIN); } catch (e) {}
+  }
+  return d;
+}
+
+async function refreshLibrary(keepUi) {
+  const d = await fetchList();
+  if (!keepUi) { renderAll(); }
+  else {
+    renderHeader(); renderFeatured(); renderFilters(); renderGrid();
+    renderAdminList(); fillSettingsForm();
+    if ($('reader').classList.contains('show')) $('rdEditBtn').hidden = !S.admin;
+  }
+  return d;
+}
+
+function filteredBooks() {
+  const q = S.q.trim().toLowerCase();
+  return S.books.filter((b) => {
+    if (S.filter !== '전체' && b.category !== S.filter) return false;
+    if (!q) return true;
+    const hay = ((b.title || '') + ' ' + (b.description || '') + ' ' + (b.category || '') + ' ' + (b.date || '')).toLowerCase();
+    return hay.indexOf(q) >= 0;
+  });
+}
+
+function renderAll() {
+  renderHeader();
+  renderFeatured();
+  renderFilters();
+  renderGrid();
+  renderAdminList();
+  fillSettingsForm();
+}
+
+function renderHeader() {
+  const title = S.settings.siteTitle || 'KYSPC 주보·책자';
+  const sub = S.settings.subtitle || '코이노스영생장로교회 디지털 서재';
+  $('libTitle').textContent = title;
+  $('libSubtitle').textContent = sub;
+  document.title = title + ' — 코이노스영생장로교회';
+  const bn = $('bannerNote');
+  const note = String(S.settings.bannerNote || '').trim();
+  bn.hidden = !note;
+  if (note) bn.querySelector('span').textContent = '📢 ' + note;
+  $('heroCount').textContent = S.books.length ? '서재에 ' + S.books.length + '권' : '';
+  $('adminHeaderBtn').textContent = S.admin ? '🔓 관리자' : '🔐 관리자';
+}
+
+function coverBlock(b, cls) {
+  const img = b.coverUrl
+    ? '<img src="' + esc(b.coverUrl) + '" alt="' + esc(b.title) + ' 표지" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.parentElement.classList.add(\'no-img\')">'
+    : '';
+  return '<div class="' + cls + ' ' + (b.coverUrl ? '' : 'no-img') + '">' + img +
+    '<div class="cover-ph"><span class="ph-emoji">📖</span><span class="ph-title">' + esc(b.title) + '</span></div></div>';
+}
+
+function renderFeatured() {
+  const el = $('featured');
+  const b = S.books.find((x) => x.featured) || S.books[0];
+  if (!b) { el.hidden = true; el.innerHTML = ''; return; }
+  const isFeat = !!b.featured && S.books.some((x) => x.featured);
+  el.hidden = false;
+  el.innerHTML =
+    '<div class="featured">' +
+      coverBlock(b, 'f-cover') +
+      '<div class="f-info">' +
+        '<div class="f-tags">' + (isFeat ? '<span class="tag-feat">★ 최신 대표</span>' : '') +
+          '<span class="tag-cat">' + esc(b.category) + '</span></div>' +
+        '<div class="f-title">' + esc(b.title) + '</div>' +
+        '<div class="f-meta"><span>' + esc(fmtDateLong(b.date)) + '</span>' + (b.pageCount ? '<span>· ' + b.pageCount + '쪽</span>' : '') + '</div>' +
+        (b.description ? '<p class="f-desc">' + esc(b.description) + '</p>' : '') +
+        '<div class="f-btns">' +
+          '<button class="btn-gold" type="button" data-open="' + esc(b.id) + '">📖 책장 넘겨 보기</button>' +
+          '<a class="btn-outline" href="' + esc(b.downloadUrl || b.pdfUrl || '#') + '" target="_blank" rel="noopener">⬇️ PDF 받기</a>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  const btn = el.querySelector('[data-open]');
+  if (btn) btn.addEventListener('click', () => openReader(b.id, 1));
+}
+
+function renderFilters() {
+  const counts = { '전체': S.books.length };
+  S.books.forEach((b) => { counts[b.category] = (counts[b.category] || 0) + 1; });
+  $('filterPills').innerHTML = CATS.map((c) => {
+    const n = counts[c] || 0;
+    return '<button class="pill ' + (S.filter === c ? 'active' : '') + '" type="button" data-cat="' + esc(c) + '">' + esc(c) +
+      '<span class="cnt">' + n + '</span></button>';
+  }).join('');
+}
+
+function renderGrid() {
+  const list = filteredBooks();
+  const grid = $('grid');
+  const empty = $('emptyState');
+  $('shelfCount').textContent = (S.filter === '전체' && !S.q.trim()) ? S.books.length + '권' : list.length + '권';
+
+  if (!S.books.length) {
+    grid.innerHTML = ''; grid.hidden = true;
+    empty.hidden = false;
+    empty.innerHTML =
+      '<div class="empty">' +
+        '<div class="e-icon">📚</div>' +
+        '<h3>아직 서재가 비어 있어요</h3>' +
+        '<p>주보·책자 PDF를 올리면 여기에 책장처럼 진열되고,<br>넘기는 책처럼 읽을 수 있습니다.</p>' +
+        '<button class="btn-gold" id="emptyAdminBtn" type="button">⬆️ 관리자 올리기</button>' +
+      '</div>';
+    const b = $('emptyAdminBtn');
+    if (b) b.onclick = () => openAdmin('up');
+    return;
+  }
+  if (!list.length) {
+    grid.innerHTML = ''; grid.hidden = true;
+    empty.hidden = false;
+    empty.innerHTML = '<div class="empty"><div class="e-icon">🔍</div><h3>찾는 책이 없어요</h3><p>다른 검색어나 분류를 골라 보세요.</p></div>';
+    return;
+  }
+  grid.hidden = false;
+  empty.hidden = true; empty.innerHTML = '';
+  grid.innerHTML = list.map((b) =>
+    '<button class="card" type="button" data-id="' + esc(b.id) + '">' +
+      coverBlock(b, 'cover') +
+      '<span class="badge-cat">' + esc(b.category) + '</span>' +
+      (b.featured ? '<span class="badge-feat">★ 대표</span>' : '') +
+      '<div class="c-body">' +
+        '<div class="c-title">' + esc(b.title) + '</div>' +
+        '<div class="c-meta"><span>' + esc(fmtDateShort(b.date)) + '</span>' + (b.pageCount ? '<span>· ' + b.pageCount + '쪽</span>' : '') + '</div>' +
+      '</div>' +
+    '</button>'
+  ).join('');
+}
+
+function showLibError(err) {
+  $('grid').hidden = false;
+  $('grid').innerHTML = '';
+  $('emptyState').hidden = false;
+  $('emptyState').innerHTML =
+    '<div class="empty"><div class="e-icon">⚠️</div><h3>서재를 불러오지 못했어요</h3>' +
+    '<p>' + esc((err && err.message) || '잠시 후 다시 시도해 주세요.') + '</p>' +
+    '<button class="btn-gold" id="libRetryBtn" type="button">다시 시도</button></div>';
+  const b = $('libRetryBtn');
+  if (b) b.onclick = async () => { try { await refreshLibrary(false); } catch (e) { showLibError(e); } };
+}
+
+/* ─────────────────────────  Reader : 열기/닫기  ───────────────────────── */
+
+function hashFor(bookId, page) {
+  return '#b=' + encodeURIComponent(bookId) + '&p=' + (page || 1);
+}
+function parseHash() {
+  const h = location.hash || '';
+  if (!h || h.length < 2) return null;
+  const body = h.replace(/^#/, '');
+  const params = {};
+  body.split('&').forEach((part) => {
+    const i = part.indexOf('=');
+    if (i > 0) params[part.slice(0, i)] = decodeURIComponent(part.slice(i + 1));
+  });
+  if (!params.b) return null;
+  return { id: params.b, page: parseInt(params.p, 10) || 1 };
+}
+function writeHash(replace, pageOverride) {
+  if (!S.book) return;
+  const h = hashFor(S.book.id, pageOverride || S.page);
+  if (location.hash === h) return;
+  try {
+    if (replace) history.replaceState({ bookletReader: true }, '', h);
+    else history.pushState({ bookletReader: true }, '', h);
+  } catch (e) { location.hash = h; }
+}
+
+function showLoading(text, pct) {
+  const l = $('rdLoading');
+  l.classList.add('show');
+  if (text !== undefined && text !== null) $('rdLoadingText').textContent = text;
+  if (pct !== undefined) $('rdLoadBar').style.width = Math.max(0, Math.min(100, pct)) + '%';
+}
+function hideLoading() { $('rdLoading').classList.remove('show'); }
+
+async function openReader(id, page, opts) {
+  opts = opts || {};
+  let book = S.books.find((b) => b.id === id) || (S.allBooks || []).find((b) => b.id === id && !b.hidden);
+  if (!book) {
+    try { await refreshLibrary(true); } catch (e) {}
+    book = S.books.find((b) => b.id === id) || (S.allBooks || []).find((b) => b.id === id && !b.hidden);
+  }
+  if (!book) { toast('책을 찾을 수 없어요'); return; }
+  if (S.book && S.book.id === book.id && $('reader').classList.contains('show')) {
+    if (page) goPage(page, false);
+    return;
+  }
+  if (S.flip) { try { S.flip.destroy(); } catch (e) {} S.flip = null; }
+
+  S.book = book;
+  S.page = Math.max(1, parseInt(page, 10) || 1);
+  S.textIndex = null; S.textIndexPromise = null; S.searchResults = null; S.thumbsBuiltFor = null;
+  S.outline = [];
+  $('rdTitle').textContent = book.title;
+  $('pageBadge').textContent = '… / …';
+  $('btnDownload').href = book.downloadUrl || book.pdfUrl || '#';
+  $('rdEditBtn').hidden = !S.admin;
+  $('rdError').classList.remove('show');
+  $('rdPrep').hidden = true;
+  $('searchResults').innerHTML = ''; $('searchProgress').textContent = '';
+  $('tocList').innerHTML = '';
+  $('thumbGrid').innerHTML = '';
+  closeAllPanels();
+  setZoom(1, true);
+  if (!opts.fromHash) {
+    try { history.pushState({ bookletReader: true }, '', hashFor(book.id, S.page)); } catch (e) {}
+  }
+  $('reader').classList.add('show');
+  document.body.classList.add('locked');
+
+  showLoading('책을 여는 중…', 4);
+  try {
+    await ensurePdfLoaded(book);
+  } catch (err) {
+    hideLoading();
+    $('rdErrorText').textContent = (err && err.message) ? err.message : '책을 불러오지 못했습니다.';
+    $('rdError').classList.add('show');
+    return;
+  }
+  const start = clampPage(S.page);
+  S.page = start;
+  buildToc();
+  await buildFlip(start);
+  updatePageUi();
+  writeHash(true);
+}
+
+function closeReader() {
+  closeReaderInternal();
+}
+
+function closeReaderInternal() {
+  closeAllPanels();
+  if ($('adminDrawer').classList.contains('open')) closeAdmin();
+  if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (e) {} }
+  if (S.flip) { try { S.flip.destroy(); } catch (e) {} S.flip = null; }
+  $('bookHost').innerHTML = '';
+  $('spine').hidden = true;
+  $('reader').classList.remove('show');
+  document.body.classList.remove('locked');
+  S.book = null; S.pdfDoc = null; S.numPages = 0; S.pageEls = []; S.rendered = [];
+  S.toc = []; S.textIndex = null; S.textIndexPromise = null; S.searchResults = null;
+  S.thumbsBuiltFor = null;
+  $('rdEditBtn').hidden = true;
+  setZoom(1, true);
+  if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  else if (history.state && history.state.bookletReader) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+}
+
+function onHashChange() {
+  const parsed = parseHash();
+  const open = $('reader').classList.contains('show');
+  if (!parsed) { if (open) closeReaderInternal(); return; }
+  if (!S.book || S.book.id !== parsed.id) { openReader(parsed.id, parsed.page, { fromHash: true }); return; }
+  if (parsed.page !== S.page) goPage(parsed.page, false);
+}
+
+/* ─────────────────────────  Reader : PDF 로딩  ───────────────────────── */
+
+async function extractOutline(pdf) {
+  let raw = [];
+  try { raw = (await pdf.getOutline()) || []; } catch (e) { raw = []; }
+  const out = [];
+  async function resolve(dest) {
+    try {
+      let d = dest;
+      if (typeof d === 'string') d = await pdf.getDestination(d);
+      if (!Array.isArray(d) || !d.length) return null;
+      const first = d[0];
+      if (typeof first === 'number') return first;
+      const idx = await pdf.getPageIndex(first);
+      return (typeof idx === 'number' && idx >= 0) ? idx : null;
+    } catch (e) { return null; }
+  }
+  async function walk(items, level) {
+    for (const it of (items || [])) {
+      if (out.length >= 250) return;
+      const idx = await resolve(it.dest);
+      out.push({ title: String(it.title || '').trim() || '제목 없음', page: idx == null ? null : idx + 1, level: level });
+      if (it.items && it.items.length) await walk(it.items, level + 1);
+    }
+  }
+  await walk(raw, 0);
+  return out;
+}
+
+async function ensurePdfLoaded(book) {
+  if (S.pdfCache.has(book.id)) {
+    const c = S.pdfCache.get(book.id);
+    S.pdfDoc = c.pdf; S.numPages = c.numPages; S.aspect = c.aspect; S.outline = c.outline; S.pageEls = []; S.rendered = [];
+    return c;
+  }
+  showLoading('PDF 정보를 확인하는 중…', 3);
+  const info = await apiGet({ api: 'pdf_info', id: book.id }, { timeout: 30000 });
+  if (!info || !info.ok) throw new Error((info && info.error) || 'PDF 정보를 불러올 수 없습니다.');
+  const chunkSize = info.chunkSize || 1572864;
+  const chunks = Math.max(1, info.chunks || 1);
+  let u8;
+  if (chunks <= 1 && info.size <= 8 * 1024 * 1024) {
+    showLoading('PDF 불러오는 중…', 15);
+    const r = await apiGet({ api: 'pdf', id: book.id }, { timeout: 60000 });
+    if (!r || !r.ok) throw new Error((r && r.error) || 'PDF를 불러오지 못했습니다.');
+    u8 = b64ToU8(r.data);
+  } else {
+    const parts = [];
+    for (let i = 0; i < chunks; i++) {
+      showLoading('PDF 불러오는 중… (' + (i + 1) + '/' + chunks + ')', 10 + Math.round(70 * i / chunks));
+      const r = await apiGet({ api: 'pdf_chunk', id: book.id, start: i * chunkSize, size: chunkSize }, { timeout: 90000 });
+      if (!r || !r.ok) throw new Error((r && r.error) || 'PDF를 불러오지 못했습니다.');
+      parts.push(b64ToU8(r.data));
+    }
+    let total = 0;
+    parts.forEach((p) => { total += p.length; });
+    u8 = new Uint8Array(total);
+    let off = 0;
+    parts.forEach((p) => { u8.set(p, off); off += p.length; });
+  }
+  showLoading('페이지를 준비하는 중…', 84);
+  const pdf = await pdfjsLib.getDocument({
+    data: u8, cMapUrl: CMAP_URL, cMapPacked: true, standardFontDataUrl: STD_FONTS, isEvalSupported: false,
+  }).promise;
+  const p1 = await pdf.getPage(1);
+  const vp = p1.getViewport({ scale: 1 });
+  const aspect = vp.width / vp.height;
+  const outline = await extractOutline(pdf);
+  const cache = { pdf: pdf, numPages: pdf.numPages, aspect: aspect, outline: outline };
+  S.pdfCache.set(book.id, cache);
+  if (S.pdfCache.size > 3) {
+    const first = S.pdfCache.keys().next().value;
+    if (first !== book.id) S.pdfCache.delete(first);
+  }
+  S.pdfDoc = pdf; S.numPages = pdf.numPages; S.aspect = aspect; S.outline = outline; S.pageEls = []; S.rendered = [];
+  return cache;
+}
+
+/* ─────────────────────────  Reader : 책장 (StPageFlip)  ───────────────────────── */
+
+function computeLayout() {
+  const stage = $('rdStage');
+  const sw = stage.clientWidth, sh = stage.clientHeight;
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const spread = vw >= 768 && vw > vh;
+  const availW = Math.max(120, sw - 16);
+  const availH = Math.max(120, sh - 16);
+  const aspect = S.aspect || 0.7071;
+  let pageW, pageH;
+  if (spread) {
+    pageH = Math.min(availH, availW / (2 * aspect));
+    pageW = pageH * aspect;
+  } else {
+    pageW = Math.min(availW, availH * aspect);
+    pageH = pageW / aspect;
+  }
+  return { spread: spread, pageW: Math.max(80, Math.floor(pageW)), pageH: Math.max(100, Math.floor(pageH)) };
+}
+
+async function renderPageToEl(i) {
+  if (i < 0 || i >= S.numPages) return;
+  if (S.rendered[i]) return;
+  const el = S.pageEls[i];
+  if (!el) return;
+  S.rendered[i] = true;
+  const cv = el.querySelector('canvas');
+  try {
+    const page = await S.pdfDoc.getPage(i + 1);
+    const base = page.getViewport({ scale: 1 });
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const scale = (S.pageW * dpr) / base.width;
+    const vp = page.getViewport({ scale: scale });
+    cv.width = Math.round(vp.width);
+    cv.height = Math.round(vp.height);
+    const ctx = cv.getContext('2d', { alpha: false });
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+  } catch (e) {
+    S.rendered[i] = false;
+    console.warn('page render failed', i + 1, e);
+  }
+}
+
+async function buildFlip(startPage) {
+  const gen = ++S.buildGen;
+  if (S.flip) { try { S.flip.destroy(); } catch (e) {} S.flip = null; }
+  const host = $('bookHost');
+  host.innerHTML = '';
+  $('spine').hidden = true;
+  if (!S.pdfDoc) return;
+
+  const lay = computeLayout();
+  S.pageW = lay.pageW; S.pageH = lay.pageH; S.mode = lay.spread ? 'spread' : 'single';
+  host.style.width = (lay.spread ? lay.pageW * 2 : lay.pageW) + 'px';
+  host.style.height = lay.pageH + 'px';
+  $('spine').hidden = !lay.spread;
+
+  const bookEl = document.createElement('div');
+  bookEl.className = 'book-root';
+  host.appendChild(bookEl);
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const els = [];
+  for (let i = 0; i < S.numPages; i++) {
+    const pg = document.createElement('div');
+    pg.className = 'stf__item';
+    pg.setAttribute('data-density', (i === 0 || i === S.numPages - 1) ? 'hard' : 'soft');
+    const cv = document.createElement('canvas');
+    cv.className = 'pg-canvas';
+    cv.width = Math.round(lay.pageW * dpr);
+    cv.height = Math.round(lay.pageH * dpr);
+    pg.appendChild(cv);
+    els.push(pg);
+  }
+  S.pageEls = els;
+  S.rendered = new Array(S.numPages).fill(false);
+
+  const startIdx = Math.max(0, Math.min(S.numPages - 1, startPage - 1));
+  const first = [];
+  for (let k = startIdx - 1; k <= startIdx + 2; k++) if (k >= 0 && k < S.numPages) first.push(k);
+  if (first.indexOf(0) < 0) first.unshift(0);
+  for (let j = 0; j < first.length; j++) {
+    if (S.buildGen !== gen) return;
+    showLoading('페이지를 그리는 중…', 86 + Math.round(11 * (j + 1) / first.length));
+    await renderPageToEl(first[j]);
+  }
+  if (S.buildGen !== gen) return;
+
+  const flip = new St.PageFlip(bookEl, {
+    width: lay.pageW,
+    height: lay.pageH,
+    size: 'fixed',
+    showCover: true,
+    usePortrait: !lay.spread,
+    drawShadow: true,
+    maxShadowOpacity: 0.45,
+    flippingTime: 700,
+    mobileScrollSupport: true,
+    swipeDistance: 30,
+    startPage: startIdx,
+    startZIndex: 10,
+    autoSize: false,
+    showPageCorners: true,
+    clickEventForward: true,
+    disableFlipByClick: false,
+  });
+  flip.on('flip', onFlip);
+  flip.loadFromHTML(els);
+  S.flip = flip;
+  hideLoading();
+  renderRemaining(gen, first);
+}
+
+async function renderRemaining(gen, doneList) {
+  const queue = [];
+  for (let i = 0; i < S.numPages; i++) if ((doneList || []).indexOf(i) < 0) queue.push(i);
+  if (!queue.length) { $('rdPrep').hidden = true; return; }
+  const prep = $('rdPrep');
+  let done = 0;
+  for (let q = 0; q < queue.length; q++) {
+    if (S.buildGen !== gen) return;
+    const idx = queue[q];
+    if (S.rendered[idx]) continue;
+    prep.hidden = false;
+    prep.textContent = '페이지 준비 중 ' + (q + 1) + '/' + queue.length;
+    await renderPageToEl(idx);
+    done++;
+    await sleep(12);
+  }
+  if (S.buildGen === gen) prep.hidden = true;
+}
+
+function onFlip(e) {
+  const idx = (typeof e.data === 'number') ? e.data : (S.flip ? S.flip.getCurrentPageIndex() : 0);
+  S.page = Math.min(S.numPages || 1, Math.max(1, idx + 1));
+  ensureAround(idx);
+  updatePageUi();
+  writeHash(true);
+}
+
+function ensureAround(idx) {
+  const near = [idx, idx + 1, idx + 2, idx - 1];
+  (async () => {
+    for (const k of near) {
+      if (k >= 0 && k < S.numPages && !S.rendered[k]) {
+        try { await renderPageToEl(k); } catch (e) {}
+      }
+    }
+  })();
+}
+
+function visibleLabel() {
+  const n = S.numPages || 1;
+  if (S.mode === 'spread' && S.flip) {
+    let cur = S.flip.getCurrentPageIndex();
+    if (cur <= 0) return '1 / ' + n;
+    if (cur >= n - 1) return n + ' / ' + n;
+    if (cur % 2 === 1) return (cur + 1) + '–' + Math.min(n, cur + 2) + ' / ' + n;
+    return (cur + 1) + ' / ' + n;
+  }
+  return S.page + ' / ' + n;
+}
+
+function updatePageUi() {
+  const n = S.numPages || 1;
+  $('pageBadge').textContent = visibleLabel();
+  const sl = $('pageSlider');
+  sl.max = String(n); sl.value = String(S.page);
+  const pi = $('pageInput');
+  pi.max = String(n); pi.value = String(S.page);
+  $('pageTotal').textContent = String(n);
+  $('rdPrev').disabled = S.page <= 1;
+  $('rdNext').disabled = S.page >= n;
+  highlightToc();
+  markActiveThumb();
+}
+
+function clampPage(p) {
+  p = parseInt(p, 10);
+  if (!(p >= 1)) p = 1;
+  return Math.min(S.numPages || 1, p);
+}
+
+function goPage(p, animate) {
+  p = clampPage(p);
+  const idx = p - 1;
+  if (S.flip) {
+    const cur = S.flip.getCurrentPageIndex();
+    if (idx !== cur) {
+      if (animate && Math.abs(idx - cur) === 1) {
+        if (idx > cur) S.flip.flipNext('bottom'); else S.flip.flipPrev('top');
+      } else {
+        try { S.flip.turnToPage(idx); } catch (e) {}
+      }
+    }
+  }
+  S.page = p;
+  ensureAround(idx);
+  updatePageUi();
+  writeHash(true);
+}
+
+function nextPage() { if (S.page >= S.numPages) return; if (S.flip) S.flip.flipNext('bottom'); else goPage(S.page + 1); }
+function prevPage() { if (S.page <= 1) return; if (S.flip) S.flip.flipPrev('top'); else goPage(S.page - 1); }
+
+function setZoom(z, silent) {
+  S.zoom = Math.max(1, Math.min(2, Math.round(z * 10) / 10));
+  $('zoomVal').textContent = Math.round(S.zoom * 100) + '%';
+  const inner = $('stageInner');
+  const stage = $('rdStage');
+  if (S.zoom <= 1.001) {
+    inner.style.transform = '';
+    stage.classList.remove('zoomed');
+  } else {
+    inner.style.transform = 'scale(' + S.zoom + ')';
+    stage.classList.add('zoomed');
+  }
+  if (!silent) {
+    const inp = $('pageInput');
+    if (inp && document.activeElement !== inp) inp.blur();
+  }
+}
+
+async function onResize() {
+  if (!$('reader').classList.contains('show') || !S.pdfDoc) return;
+  const lay = computeLayout();
+  const changedMode = lay.spread !== (S.mode === 'spread');
+  const changedSize = Math.abs(lay.pageW - (S.pageW || 0)) > 6 || Math.abs(lay.pageH - (S.pageH || 0)) > 6;
+  if (!changedMode && !changedSize) return;
+  const cur = S.page;
+  await buildFlip(cur);
+  updatePageUi();
+  writeHash(true);
+}
+
+async function shareCurrent() {
+  if (!S.book) return;
+  const url = location.origin + location.pathname + hashFor(S.book.id, S.page);
+  const data = { title: S.book.title + ' — KYSPC 주보·책자', text: S.book.title, url: url };
+  if (navigator.share) {
+    try { await navigator.share(data); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  let copied = false;
+  try { await navigator.clipboard.writeText(url); copied = true; } catch (e) {}
+  if (!copied) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); copied = document.execCommand('copy'); ta.remove();
+    } catch (e) {}
+  }
+  lastShareUrl = url;
+  toast(copied ? '🔗 링크가 복사되었습니다' : ('공유 링크: ' + url));
+}
+let lastShareUrl = '';
+
+function toggleFullscreen() {
+  const el = $('reader');
+  if (!document.fullscreenElement) {
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!req) { toast('이 브라우저는 전체화면을 지원하지 않아요'); return; }
+    try { const p = req.call(el); if (p && p.catch) p.catch(() => toast('전체화면을 열 수 없어요')); } catch (e) {}
+  } else {
+    try { document.exitFullscreen(); } catch (e) {}
+  }
+}
+
+/* ─────────────────────────  목차 · 미리보기 · 검색  ───────────────────────── */
+
+function parseCustomToc(book) {
+  if (!book || !book.tocJson) return [];
+  try {
+    const a = JSON.parse(book.tocJson);
+    if (!Array.isArray(a)) return [];
+    return a.map((x) => ({ title: String(x.title || '').trim(), page: parseInt(x.page, 10) || 1 })).filter((x) => x.title);
+  } catch (e) { return []; }
+}
+
+function buildToc() {
+  const custom = parseCustomToc(S.book);
+  const outline = S.outline || [];
+  const customPages = new Set(custom.map((c) => c.page));
+  const merged = [];
+  custom.forEach((c) => merged.push({ title: c.title, page: c.page, level: 0, custom: true }));
+  outline.forEach((o) => {
+    if (o.page == null) return;
+    if (customPages.has(o.page)) return;
+    merged.push({ title: o.title, page: o.page, level: Math.min(2, o.level || 0), custom: false });
+  });
+  merged.sort((a, b) => (a.page - b.page) || (a.custom === b.custom ? 0 : (a.custom ? -1 : 1)));
+  S.toc = merged;
+  renderToc();
+}
+
+function renderToc() {
+  const el = $('tocList');
+  if (!S.toc.length) {
+    el.innerHTML = '<div class="sr-empty">📑 아직 목차가 없어요.<br>관리자 편집에서 목차를 추가하면 여기에 보입니다.</div>';
+    return;
+  }
+  el.innerHTML = S.toc.map((t, i) =>
+    '<button class="toc-item ' + (t.custom ? '' : 'outline') + '" type="button" data-page="' + t.page + '" data-i="' + i + '" style="margin-left:' + (Math.min(2, t.level) * 12) + 'px">' +
+      '<span class="toc-num">p.' + t.page + '</span>' +
+      '<span><span class="toc-name">' + esc(t.title) + '</span>' + (t.custom ? '' : '<div class="toc-sub">PDF 책갈피</div>') + '</span>' +
+    '</button>'
+  ).join('');
+  highlightToc();
+}
+
+function tocIndexForPage(page) {
+  let best = -1;
+  for (let i = 0; i < S.toc.length; i++) {
+    if (S.toc[i].page <= page) best = i; else break;
+  }
+  return best;
+}
+
+function highlightToc() {
+  const list = document.querySelectorAll('#tocList .toc-item');
+  if (!list.length) return;
+  const idx = tocIndexForPage(S.page);
+  list.forEach((el) => el.classList.toggle('active', parseInt(el.dataset.i, 10) === idx));
+  if ($('sideDrawer').classList.contains('open')) {
+    const act = $('tocList').querySelector('.toc-item.active');
+    if (act) { try { act.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+  }
+}
+
+function chapterForPage(page) {
+  const idx = tocIndexForPage(page);
+  return idx >= 0 ? S.toc[idx].title : '';
+}
+
+function setDrawerTab(tab) {
+  S.drawerTab = tab;
+  $('tabToc').classList.toggle('active', tab === 'toc');
+  $('tabThumbs').classList.toggle('active', tab === 'thumbs');
+  $('tocPane').hidden = tab !== 'toc';
+  $('thumbPane').hidden = tab !== 'thumbs';
+  if (tab === 'thumbs') renderThumbs();
+}
+
+async function renderThumbs() {
+  const grid = $('thumbGrid');
+  if (!S.book || !S.pdfDoc) return;
+  if (S.thumbsBuiltFor !== S.book.id + ':' + S.numPages) {
+    S.thumbsBuiltFor = S.book.id + ':' + S.numPages;
+    grid.innerHTML = '';
+    for (let i = 0; i < S.numPages; i++) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'thumb-btn'; b.dataset.page = String(i + 1);
+      const cv = document.createElement('canvas');
+      b.appendChild(cv);
+      const sp = document.createElement('span'); sp.textContent = String(i + 1);
+      b.appendChild(sp);
+      grid.appendChild(b);
+    }
+    markActiveThumb();
+    for (let i = 0; i < S.numPages; i++) {
+      if (!S.pdfDoc) break;
+      try {
+        const page = await S.pdfDoc.getPage(i + 1);
+        const base = page.getViewport({ scale: 1 });
+        const vp = page.getViewport({ scale: 240 / base.width });
+        const cv = grid.children[i].querySelector('canvas');
+        cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+        await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+      } catch (e) {}
+      await sleep(0);
+    }
+  }
+  markActiveThumb();
+}
+
+function markActiveThumb() {
+  document.querySelectorAll('#thumbGrid .thumb-btn').forEach((b) => {
+    b.classList.toggle('active', parseInt(b.dataset.page, 10) === S.page);
+  });
+}
+
+function normalizeText(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+
+async function ensureTextIndex(onProgress) {
+  if (S.textIndex) return S.textIndex;
+  if (S.textIndexPromise) return S.textIndexPromise;
+  S.textIndexPromise = (async () => {
+    const pages = [];
+    for (let i = 0; i < S.numPages; i++) {
+      if (onProgress) onProgress(i + 1, S.numPages);
+      let txt = '';
+      try {
+        const page = await S.pdfDoc.getPage(i + 1);
+        const tc = await page.getTextContent();
+        txt = normalizeText(tc.items.map((it) => it.str || '').join(' '));
+      } catch (e) { txt = ''; }
+      const cc = [];
+      const map = [];
+      for (let k = 0; k < txt.length; k++) {
+        const ch = txt[k];
+        if (/\s/.test(ch)) continue;
+        cc.push(ch.toLowerCase());
+        map.push(k);
+      }
+      pages.push({ text: txt, lower: txt.toLowerCase(), compact: cc.join(''), map: map });
+      await sleep(0);
+    }
+    S.textIndex = pages;
+    return pages;
+  })();
+  try { return await S.textIndexPromise; }
+  finally { S.textIndexPromise = null; }
+}
+
+function findMatches(pg, q) {
+  const res = [];
+  const qLower = q.toLowerCase();
+  let from = 0;
+  while (res.length < 20) {
+    const i = pg.lower.indexOf(qLower, from);
+    if (i < 0) break;
+    res.push({ s: i, e: i + qLower.length, compact: false });
+    from = i + Math.max(1, qLower.length);
+  }
+  if (res.length) return res;
+  const qc = qLower.replace(/\s+/g, '');
+  if (!qc) return res;
+  from = 0;
+  while (res.length < 20) {
+    const i = pg.compact.indexOf(qc, from);
+    if (i < 0) break;
+    res.push({ s: pg.map[i], e: pg.map[i + qc.length - 1] + 1, compact: true });
+    from = i + Math.max(1, qc.length);
+  }
+  return res;
+}
+
+function makeSnippet(pg, m, query) {
+  const R = 36;
+  const s = Math.max(0, m.s - R);
+  const e = Math.min(pg.text.length, m.e + R + 16);
+  const pre = s > 0 ? '…' : '';
+  const post = e < pg.text.length ? '…' : '';
+  const core = pg.text.slice(s, e);
+  let out = '';
+  if (m.compact) {
+    const ms = m.s - s, me = m.e - s;
+    out = esc(core.slice(0, ms)) + '<mark>' + esc(core.slice(ms, me)) + '</mark>' + esc(core.slice(me));
+  } else {
+    const qLower = query.toLowerCase();
+    const low = core.toLowerCase();
+    let pos = 0;
+    while (true) {
+      const i = low.indexOf(qLower, pos);
+      if (i < 0) break;
+      out += esc(core.slice(pos, i)) + '<mark>' + esc(core.slice(i, i + qLower.length)) + '</mark>';
+      pos = i + qLower.length;
+    }
+    out += esc(core.slice(pos));
+  }
+  return pre + out + post;
+}
+
+async function runSearch(q) {
+  q = String(q || '').trim();
+  const seq = ++S.searchSeq;
+  if (!q) { $('searchResults').innerHTML = ''; $('searchProgress').textContent = ''; S.searchResults = null; return; }
+  $('searchProgress').textContent = '검색 준비 중…';
+  $('searchResults').innerHTML = '';
+  let pages;
+  try {
+    pages = await ensureTextIndex((i, n) => { if (seq === S.searchSeq) $('searchProgress').textContent = '검색 준비 중 ' + i + '/' + n + '…'; });
+  } catch (e) {
+    $('searchProgress').textContent = '';
+    $('searchResults').innerHTML = '<div class="sr-empty">검색 색인을 만들지 못했어요.</div>';
+    return;
+  }
+  if (seq !== S.searchSeq) return;
+  $('searchProgress').textContent = '“‘' + q + '’” 찾는 중…';
+  await sleep(10);
+  if (seq !== S.searchSeq) return;
+  const results = [];
+  let total = 0;
+  for (let p = 0; p < pages.length; p++) {
+    const ms = findMatches(pages[p], q);
+    if (ms.length) {
+      total += ms.length;
+      results.push({ page: p + 1, count: ms.length, snippets: ms.slice(0, 3).map((m) => makeSnippet(pages[p], m, q)) });
+    }
+  }
+  S.searchResults = results;
+  renderSearchResults(q, results, total);
+}
+
+function renderSearchResults(q, results, total) {
+  if (!results.length) {
+    $('searchProgress').textContent = '';
+    $('searchResults').innerHTML = '<div class="sr-empty">“‘' + esc(q) + '’”에 대한 검색 결과가 없어요.<br>다른 단어로 찾아보세요.</div>';
+    return;
+  }
+  $('searchProgress').textContent = '“‘' + q + '’” — ' + results.length + '쪽 · ' + total + '건';
+  let html = '';
+  results.forEach((r) => {
+    const chap = chapterForPage(r.page);
+    r.snippets.forEach((sn, k) => {
+      html +=
+        '<button class="sr-item" type="button" data-page="' + r.page + '">' +
+          '<div class="sr-top"><span class="sr-page">p.' + r.page + '</span>' +
+            (chap ? '<span class="sr-chap">' + esc(chap) + '</span>' : '') +
+            (k === 0 && r.count > 1 ? '<span class="sr-cnt">' + r.count + '건</span>' : '') +
+          '</div>' +
+          '<div class="sr-snip">' + sn + '</div>' +
+        '</button>';
+    });
+  });
+  $('searchResults').innerHTML = html;
+}
+
+/* ─────────────────────────  Side panels  ───────────────────────── */
+
+function openSidePanel(which) {
+  const wasOpen = anyPanelOpen();
+  $('sideDrawer').classList.remove('open');
+  $('searchPanel').classList.remove('open');
+  if (which === 'toc') {
+    $('sideDrawer').classList.add('open');
+    $('panelBackdrop').classList.add('show');
+    setDrawerTab(S.drawerTab || 'toc');
+    highlightToc();
+  } else if (which === 'search') {
+    $('searchPanel').classList.add('open');
+    $('panelBackdrop').classList.add('show');
+    setTimeout(() => { try { $('searchInput').focus(); } catch (e) {} }, 260);
+    if ($('searchInput').value.trim()) runSearch($('searchInput').value);
+  }
+  syncActionStates();
+}
+function closeAllPanels() {
+  $('sideDrawer').classList.remove('open');
+  $('searchPanel').classList.remove('open');
+  $('panelBackdrop').classList.remove('show');
+  syncActionStates();
+}
+function anyPanelOpen() {
+  return $('sideDrawer').classList.contains('open') || $('searchPanel').classList.contains('open');
+}
+function syncActionStates() {
+  $('btnToc').classList.toggle('active', $('sideDrawer').classList.contains('open'));
+  $('btnSearch').classList.toggle('active', $('searchPanel').classList.contains('open'));
+}
+
+/* ─────────────────────────  Admin : PIN · drawer  ───────────────────────── */
+
+function openAdmin(tab) {
+  if (!S.admin) {
+    S.pendingAdminTab = tab || 'up';
+    $('pinErr').textContent = '';
+    $('pinInput').value = '';
+    $('pinModal').classList.add('open');
+    setTimeout(() => { try { $('pinInput').focus(); } catch (e) {} }, 80);
+    return;
+  }
+  S.adminTab = tab || S.adminTab || 'up';
+  setAdminTab(S.adminTab);
+  $('adminDrawer').classList.add('open');
+  $('adminBackdrop').classList.add('show');
+  renderAdminList();
+  fillSettingsForm();
+  if (!$('upDate').value) $('upDate').value = todayISO();
+  $('btnFolder').href = S.folderUrl || '#';
+}
+function closeAdmin() {
+  $('adminDrawer').classList.remove('open');
+  $('adminBackdrop').classList.remove('show');
+}
+function setAdminTab(t) {
+  S.adminTab = t;
+  document.querySelectorAll('.ad-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === t));
+  const map = { up: 'paneUp', manage: 'paneManage', settings: 'paneSettings' };
+  Object.keys(map).forEach((k) => $(map[k]).classList.toggle('active', k === t));
+}
+function lockAdmin() {
+  S.admin = false; S.pin = '';
+  try { localStorage.removeItem(STORE_PIN); } catch (e) {}
+  closeAdmin();
+  $('rdEditBtn').hidden = true;
+  renderHeader();
+  toast('🔒 관리자 잠금을 풀었습니다');
+  refreshLibrary(true).catch(() => {});
+}
+
+async function submitPin() {
+  const pin = $('pinInput').value.trim();
+  if (!pin) { $('pinErr').textContent = 'PIN을 입력해 주세요.'; return; }
+  $('pinOk').disabled = true;
+  try {
+    const r = await apiPost({ action: 'verify_pin', pin: pin });
+    if (!r || !r.ok) { $('pinErr').textContent = (r && r.error) || 'PIN이 맞지 않습니다.'; return; }
+    S.admin = true; S.pin = pin;
+    try { localStorage.setItem(STORE_PIN, pin); } catch (e) {}
+    $('pinModal').classList.remove('open');
+    renderHeader();
+    $('rdEditBtn').hidden = false;
+    await refreshLibrary(true);
+    openAdmin(S.pendingAdminTab || 'up');
+  } catch (e) {
+    $('pinErr').textContent = '확인 중 오류가 났어요. 다시 시도해 주세요.';
+  } finally {
+    $('pinOk').disabled = false;
+  }
+}
+
+/* ─────────────────────────  Admin : 업로드  ───────────────────────── */
+
+function hideUpMsg() { $('upMsg').classList.remove('show', 'err', 'ok'); $('upMsg').textContent = ''; }
+function showUpMsg(kind, text) {
+  const el = $('upMsg');
+  el.className = 'ad-msg show ' + kind;
+  el.textContent = text;
+}
+function toastNoop() {}
+
+function tocRowHtml(title, page) {
+  return '<div class="toc-edit-row">' +
+    '<input class="toc-t" type="text" placeholder="목차 제목" maxlength="120" value="' + esc(title || '') + '">' +
+    '<input class="toc-p" type="number" min="1" placeholder="쪽" value="' + esc(page || '') + '">' +
+    '<button type="button" class="toc-del" aria-label="목차 삭제">✕</button>' +
+  '</div>';
+}
+function renderTocRows(containerId, rows) {
+  $(containerId).innerHTML = (rows || []).map((r) => tocRowHtml(r.title, r.page)).join('');
+}
+function appendTocRow(containerId) {
+  const el = $(containerId);
+  el.insertAdjacentHTML('beforeend', tocRowHtml('', ''));
+  const last = el.lastElementChild;
+  if (last) { try { last.querySelector('.toc-t').focus(); } catch (e) {} }
+}
+function collectToc(containerId) {
+  const out = [];
+  document.querySelectorAll('#' + containerId + ' .toc-edit-row').forEach((row) => {
+    const t = row.querySelector('.toc-t').value.trim();
+    const p = parseInt(row.querySelector('.toc-p').value, 10);
+    if (t && p > 0) out.push({ title: t, page: p });
+    else if (t) out.push({ title: t, page: 1 });
+  });
+  return out;
+}
+
+async function handleFile(file) {
+  hideUpMsg();
+  const isPdf = /\.pdf$/i.test(file.name) || file.type === 'application/pdf';
+  if (!isPdf) { showUpMsg('err', 'PDF 파일만 올릴 수 있습니다.'); return; }
+  if (file.size > MAX_PDF_BYTES) { showUpMsg('err', 'PDF가 너무 큽니다. 30MB 이하만 올릴 수 있습니다.'); return; }
+  draft.file = file; draft.pageCount = 0; draft.cover = '';
+  $('upPreview').hidden = false;
+  $('upFileName').textContent = file.name;
+  $('upFileMeta').textContent = '분석하는 중… (' + fmtBytes(file.size) + ')';
+  $('upCoverImg').removeAttribute('src');
+  $('upTitle').value = file.name.replace(/\.pdf$/i, '').trim();
+  if (!$('upDate').value) $('upDate').value = todayISO();
+  $('upSubmit').disabled = true;
+  try {
+    const buf = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({
+      data: new Uint8Array(buf.slice(0)), cMapUrl: CMAP_URL, cMapPacked: true, standardFontDataUrl: STD_FONTS, isEvalSupported: false,
+    }).promise;
+    draft.pageCount = pdf.numPages;
+    let outline = [];
+    try { outline = await extractOutline(pdf); } catch (e) { outline = []; }
+    renderTocRows('upTocRows', outline.filter((o) => o.page != null).map((o) => ({ title: o.title, page: o.page })));
+    try {
+      const p1 = await pdf.getPage(1);
+      const base = p1.getViewport({ scale: 1 });
+      const scale = Math.min(640 / base.width, 3);
+      const vp = p1.getViewport({ scale: scale });
+      const cv = document.createElement('canvas');
+      cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+      await p1.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+      draft.cover = cv.toDataURL('image/jpeg', 0.82);
+      $('upCoverImg').src = draft.cover;
+    } catch (e) { draft.cover = ''; }
+    try { pdf.destroy(); } catch (e) {}
+    $('upFileMeta').textContent = fmtBytes(file.size) + ' · ' + draft.pageCount + '쪽 · 책갈피 ' + outline.filter((o) => o.page != null).length + '개';
+    $('upSubmit').disabled = false;
+    hideUpMsg();
+  } catch (err) {
+    draft.file = null;
+    $('upFileMeta').textContent = 'PDF를 읽지 못했습니다.';
+    showUpMsg('err', 'PDF를 해석할 수 없습니다: ' + ((err && err.message) ? err.message : err));
+  }
+}
+
+function resetUploadForm() {
+  draft.file = null; draft.pageCount = 0; draft.cover = '';
+  $('pdfFile').value = '';
+  $('upPreview').hidden = true;
+  $('upTitle').value = '';
+  $('upDesc').value = '';
+  $('upFeatured').checked = false;
+  $('upCategory').value = '주보';
+  $('upDate').value = todayISO();
+  $('upTocRows').innerHTML = '';
+  $('upCoverImg').removeAttribute('src');
+  $('upProgress').classList.remove('show');
+  $('upProgressBar').style.width = '0';
+  $('upProgText').textContent = '';
+  $('upSubmit').disabled = false;
+}
+
+async function submitUpload() {
+  if (!draft.file) { showUpMsg('err', '먼저 PDF를 선택해 주세요.'); return; }
+  const title = $('upTitle').value.trim();
+  if (!title) { showUpMsg('err', '제목을 입력해 주세요.'); return; }
+  const base = {
+    pin: S.pin,
+    category: $('upCategory').value,
+    title: title,
+    date: $('upDate').value || todayISO(),
+    description: $('upDesc').value.trim(),
+    featured: $('upFeatured').checked,
+    pageCount: draft.pageCount,
+    tocJson: JSON.stringify(collectToc('upTocRows')),
+    filename: draft.file.name,
+    coverBase64: draft.cover || '',
+  };
+  $('upSubmit').disabled = true;
+  hideUpMsg();
+  const prog = $('upProgress'), bar = $('upProgressBar'), pt = $('upProgText');
+  prog.classList.add('show'); bar.style.width = '2%'; pt.textContent = '준비 중…';
+  try {
+    let res;
+    if (draft.file.size <= SINGLE_UPLOAD_LIMIT) {
+      pt.textContent = 'PDF를 올리는 중…';
+      const ab = await draft.file.arrayBuffer();
+      const b64 = u8ToB64(new Uint8Array(ab));
+      bar.style.width = '55%';
+      res = await apiPost(Object.assign({ action: 'upload_pdf', dataBase64: b64 }, base), { timeout: 120000 });
+      bar.style.width = '100%';
+    } else {
+      pt.textContent = '업로드 시작…';
+      const start = await apiPost({ action: 'upload_start', pin: S.pin, filename: draft.file.name, size: draft.file.size }, { timeout: 30000 });
+      if (!start || !start.ok) throw new Error((start && start.error) || '업로드를 시작할 수 없습니다.');
+      const chunkSize = start.chunkSize || 1572864;
+      const ab = await draft.file.arrayBuffer();
+      const u8 = new Uint8Array(ab);
+      const totalChunks = Math.ceil(u8.length / chunkSize);
+      for (let i = 0; i < totalChunks; i++) {
+        const slice = u8.subarray(i * chunkSize, Math.min(u8.length, (i + 1) * chunkSize));
+        const r = await apiPost({ action: 'upload_chunk', pin: S.pin, token: start.token, index: i, dataBase64: u8ToB64(slice) }, { timeout: 90000 });
+        if (!r || !r.ok) throw new Error((r && r.error) || '조각 업로드 실패');
+        bar.style.width = Math.max(6, Math.round((i + 1) / totalChunks * 90)) + '%';
+        pt.textContent = '올리는 중… (' + (i + 1) + '/' + totalChunks + ')';
+      }
+      pt.textContent = '마무리 중…';
+      res = await apiPost(Object.assign({ action: 'upload_finish', token: start.token }, base), { timeout: 120000 });
+      bar.style.width = '100%';
+    }
+    if (!res || !res.ok) throw new Error((res && res.error) || '업로드에 실패했습니다.');
+    pt.textContent = '✅ 올렸습니다';
+    toast('📖 서재에 올라왔습니다');
+    resetUploadForm();
+    await refreshLibrary(true);
+    setAdminTab('manage');
+  } catch (err) {
+    prog.classList.remove('show');
+    pt.textContent = '';
+    showUpMsg('err', (err && err.message) ? err.message : '업로드 중 오류가 났습니다.');
+  } finally {
+    $('upSubmit').disabled = false;
+  }
+}
+
+/* ─────────────────────────  Admin : 관리  ───────────────────────── */
+
+function renderAdminList() {
+  const el = $('mgList');
+  if (!el) return;
+  const list = (S.allBooks && S.allBooks.length) ? S.allBooks : S.books;
+  const hint = $('mgHint');
+  if (hint) hint.textContent = list.length ? ('서재에 ' + list.length + '권이 있습니다. 편집·대표 지정·삭제가 가능합니다.') : '아직 올라간 주보·책자가 없습니다.';
+  if (!list.length) { el.innerHTML = '<div class="sr-empty">📚 아직 올라간 책이 없어요.</div>'; return; }
+  el.innerHTML = list.map((b) =>
+    '<div class="mg-item" data-id="' + esc(b.id) + '">' +
+      '<div class="mg-cover">' + (b.coverUrl ? '<img src="' + esc(b.coverUrl) + '" alt="" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">' : '') + '</div>' +
+      '<div class="mg-info">' +
+        '<div class="mg-title">' + esc(b.title) + '</div>' +
+        '<div class="mg-meta">' +
+          '<span class="chip">' + esc(b.category) + '</span>' +
+          '<span>' + esc(fmtDateShort(b.date)) + '</span>' +
+          (b.pageCount ? '<span>· ' + b.pageCount + '쪽</span>' : '') +
+          (b.featured ? '<span class="chip gold">★ 대표</span>' : '') +
+          (b.hidden ? '<span class="chip hid">숨김</span>' : '') +
+        '</div>' +
+        '<div class="row-btns">' +
+          '<button class="btn-sm" type="button" data-act="edit">✏️ 편집</button>' +
+          (b.hidden
+            ? '<button class="btn-sm" type="button" data-act="restore">↩︎ 복원</button>'
+            : '<button class="btn-sm ' + (b.featured ? 'on' : '') + '" type="button" data-act="feat">' + (b.featured ? '★ 대표 해제' : '☆ 대표 지정') + '</button>') +
+          (!b.hidden ? '<button class="btn-danger" type="button" data-act="del">삭제</button>' : '') +
+        '</div>' +
+      '</div>' +
+    '</div>'
+  ).join('');
+}
+
+function findBookById(id) {
+  return (S.allBooks || []).find((b) => b.id === id) || S.books.find((b) => b.id === id) || null;
+}
+
+async function onManageClick(ev) {
+  const item = ev.target.closest('.mg-item');
+  if (!item) return;
+  const btn = ev.target.closest('[data-act]');
+  if (!btn) return;
+  const id = item.dataset.id;
+  const book = findBookById(id);
+  if (!book) return;
+  const act = btn.dataset.act;
+  if (act === 'edit') { openEditModal(book); return; }
+  if (act === 'feat') {
+    btn.disabled = true;
+    try {
+      const r = await apiPost({ action: 'update_book', pin: S.pin, id: id, featured: !book.featured });
+      if (!r.ok) throw new Error(r.error || '변경 실패');
+      toast(r.book && r.book.featured ? '★ 대표로 지정했습니다' : '대표 지정을 해제했습니다');
+      await refreshLibrary(true);
+    } catch (e) { toast('변경 오류: ' + (e.message || e)); btn.disabled = false; }
+    return;
+  }
+  if (act === 'restore') {
+    btn.disabled = true;
+    try {
+      const r = await apiPost({ action: 'update_book', pin: S.pin, id: id, hidden: false });
+      if (!r.ok) throw new Error(r.error || '복원 실패');
+      toast('↩︎ 서재에 복원했습니다');
+      await refreshLibrary(true);
+    } catch (e) { toast('복원 오류: ' + (e.message || e)); btn.disabled = false; }
+    return;
+  }
+  if (act === 'del') {
+    const ok = await askConfirm('삭제할까요?', '「' + book.title + '」을(를) 서재에서 내립니다. 드라이브 파일은 휴지통으로 이동합니다.', '삭제');
+    if (!ok) return;
+    try {
+      const r = await apiPost({ action: 'delete_book', pin: S.pin, id: id });
+      if (!r.ok) throw new Error(r.error || '삭제 실패');
+      toast('🗑️ 삭제했습니다');
+      await refreshLibrary(true);
+      if (S.book && S.book.id === id) closeReader();
+    } catch (e) { toast('삭제 오류: ' + (e.message || e)); }
+  }
+}
+
+async function syncDrive() {
+  const btn = $('btnSync');
+  btn.disabled = true;
+  const old = btn.textContent;
+  btn.textContent = '⏳ 동기화 중…';
+  try {
+    const r = await apiGet({ api: 'sync_drive', pin: S.pin }, { timeout: 60000 });
+    if (!r || !r.ok) throw new Error((r && r.error) || '동기화 실패');
+    toast(r.added ? ('📂 드라이브에서 ' + r.added + '권을 추가했습니다') : '드라이브에 새 PDF가 없습니다');
+    await refreshLibrary(true);
+  } catch (e) {
+    toast('동기화 오류: ' + (e.message || e));
+  } finally {
+    btn.disabled = false; btn.textContent = old;
+  }
+}
+
+/* ─────────────────────────  Admin : 편집 모달  ───────────────────────── */
+
+function openEditModal(book) {
+  editBookId = book.id;
+  $('edTitle').value = book.title || '';
+  $('edCategory').value = CATS.indexOf(book.category) > 0 ? book.category : '기타';
+  $('edDate').value = book.date || '';
+  $('edDesc').value = book.description || '';
+  $('edFeatured').checked = !!book.featured;
+  renderTocRows('edTocRows', parseCustomToc(book));
+  $('edMsg').classList.remove('show', 'err', 'ok');
+  $('edMsg').textContent = '';
+  $('editModal').classList.add('open');
+}
+function showEdMsg(kind, text) {
+  const el = $('edMsg');
+  el.className = 'ad-msg show ' + kind;
+  el.textContent = text;
+}
+async function saveEdit() {
+  const title = $('edTitle').value.trim();
+  if (!title) { showEdMsg('err', '제목을 입력해 주세요.'); return; }
+  $('edSave').disabled = true;
+  try {
+    const r = await apiPost({
+      action: 'update_book', pin: S.pin, id: editBookId,
+      title: title,
+      category: $('edCategory').value,
+      date: $('edDate').value,
+      description: $('edDesc').value.trim(),
+      featured: $('edFeatured').checked,
+      tocJson: JSON.stringify(collectToc('edTocRows')),
+    });
+    if (!r || !r.ok) throw new Error((r && r.error) || '저장에 실패했습니다.');
+    $('editModal').classList.remove('open');
+    toast('✏️ 저장했습니다');
+    const curId = editBookId;
+    await refreshLibrary(true);
+    if (S.book && S.book.id === curId) {
+      const nb = findBookById(curId);
+      if (nb) {
+        S.book = nb;
+        $('rdTitle').textContent = nb.title;
+        $('btnDownload').href = nb.downloadUrl || nb.pdfUrl || '#';
+        buildToc();
+      }
+    }
+  } catch (e) {
+    showEdMsg('err', (e && e.message) ? e.message : '저장 오류');
+  } finally {
+    $('edSave').disabled = false;
+  }
+}
+
+/* ─────────────────────────  Admin : 설정  ───────────────────────── */
+
+function fillSettingsForm() {
+  if (!$('stTitle')) return;
+  $('stTitle').value = S.settings.siteTitle || '';
+  $('stSubtitle').value = S.settings.subtitle || '';
+  $('stBanner').value = S.settings.bannerNote || '';
+}
+function showStMsg(kind, text) {
+  const el = $('stMsg');
+  el.className = 'ad-msg show ' + kind;
+  el.textContent = text;
+}
+async function saveSettings() {
+  const payload = {
+    action: 'save_settings', pin: S.pin,
+    siteTitle: $('stTitle').value.trim(),
+    subtitle: $('stSubtitle').value.trim(),
+    bannerNote: $('stBanner').value.trim(),
+  };
+  if (!payload.siteTitle) { showStMsg('err', '서재 제목을 입력해 주세요.'); return; }
+  $('stSave').disabled = true;
+  try {
+    const r = await apiPost(payload);
+    if (!r || !r.ok) throw new Error((r && r.error) || '저장에 실패했습니다.');
+    S.settings = r.settings || S.settings;
+    renderHeader();
+    showStMsg('ok', '✅ 저장했습니다');
+    toast('설정을 저장했습니다');
+  } catch (e) {
+    showStMsg('err', (e && e.message) ? e.message : '저장 오류');
+  } finally {
+    $('stSave').disabled = false;
+  }
+}
+
+/* ─────────────────────────  Confirm modal  ───────────────────────── */
+
+function askConfirm(title, msg, okLabel) {
+  $('cfTitle').textContent = title;
+  $('cfMsg').textContent = msg;
+  $('cfOk').textContent = okLabel || '삭제';
+  $('confirmModal').classList.add('open');
+  return new Promise((resolve) => { confirmResolve = resolve; });
+}
+function closeConfirm(v) {
+  $('confirmModal').classList.remove('open');
+  if (confirmResolve) { const r = confirmResolve; confirmResolve = null; r(v); }
+}
+function closeModals() {
+  $('pinModal').classList.remove('open');
+  $('editModal').classList.remove('open');
+  if ($('confirmModal').classList.contains('open')) closeConfirm(false);
+}
+
+/* ─────────────────────────  Events  ───────────────────────── */
+
+function bindEvents() {
+  // header / library
+  $('adminHeaderBtn').addEventListener('click', () => openAdmin(S.adminTab || 'up'));
+  $('adminQuickBtn').addEventListener('click', () => openAdmin('up'));
+  $('filterPills').addEventListener('click', (e) => {
+    const p = e.target.closest('.pill');
+    if (!p) return;
+    S.filter = p.dataset.cat;
+    renderFilters(); renderGrid();
+  });
+  $('libSearch').addEventListener('input', (e) => { S.q = e.target.value; renderGrid(); });
+  $('grid').addEventListener('click', (e) => {
+    const c = e.target.closest('.card');
+    if (c) openReader(c.dataset.id, 1);
+  });
+
+  // reader top
+  $('rdBack').addEventListener('click', closeReader);
+  $('btnToc').addEventListener('click', () => { if ($('sideDrawer').classList.contains('open') && S.drawerTab === 'toc') closeAllPanels(); else { S.drawerTab = 'toc'; openSidePanel('toc'); } });
+  $('btnSearch').addEventListener('click', () => { if ($('searchPanel').classList.contains('open')) closeAllPanels(); else openSidePanel('search'); });
+  $('btnShare').addEventListener('click', shareCurrent);
+  $('btnFull').addEventListener('click', toggleFullscreen);
+  $('rdEditBtn').addEventListener('click', () => {
+    if (!S.book) return;
+    const b = findBookById(S.book.id) || S.book;
+    openAdmin('manage');
+    openEditModal(b);
+  });
+  document.addEventListener('fullscreenchange', () => {
+    const on = !!document.fullscreenElement;
+    $('btnFull').classList.toggle('active', on);
+    const lb = $('btnFull').querySelector('.lb');
+    if (lb) lb.textContent = on ? '나가기' : '전체화면';
+  });
+
+  // reader bottom
+  $('rdPrev').addEventListener('click', prevPage);
+  $('rdNext').addEventListener('click', nextPage);
+  $('pageSlider').addEventListener('input', (e) => {
+    const p = clampPage(e.target.value);
+    $('pageBadge').textContent = (S.mode === 'spread') ? $('pageBadge').textContent : (p + ' / ' + (S.numPages || 1));
+    $('pageInput').value = String(p);
+  });
+  $('pageSlider').addEventListener('change', (e) => {
+    const p = clampPage(e.target.value);
+    if (p !== S.page) { S.page = p; updatePageUi(); writeHash(true); const idx = p - 1; if (S.flip) { try { S.flip.turnToPage(idx); } catch (err) {} } ensureAround(idx); }
+  });
+  $('pageInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); goPage(e.target.value, false); e.target.blur(); } });
+  $('pageInput').addEventListener('change', (e) => { goPage(e.target.value, false); });
+  $('zoomIn').addEventListener('click', () => setZoom(S.zoom + 0.2));
+  $('zoomOut').addEventListener('click', () => setZoom(S.zoom - 0.2));
+  $('zoomFit').addEventListener('click', () => setZoom(1));
+  $('rdRetry').addEventListener('click', async () => {
+    if (!S.book) return;
+    const b = S.book; const p = S.page;
+    $('rdError').classList.remove('show');
+    S.book = null;
+    S.pdfCache.delete(b.id);
+    await openReader(b.id, p, { fromHash: true });
+  });
+
+  // side panels
+  $('tabToc').addEventListener('click', () => setDrawerTab('toc'));
+  $('tabThumbs').addEventListener('click', () => setDrawerTab('thumbs'));
+  $('sideClose').addEventListener('click', closeAllPanels);
+  $('searchClose').addEventListener('click', closeAllPanels);
+  $('panelBackdrop').addEventListener('click', closeAllPanels);
+  $('tocList').addEventListener('click', (e) => {
+    const it = e.target.closest('.toc-item');
+    if (!it) return;
+    goPage(parseInt(it.dataset.page, 10), false);
+    closeAllPanels();
+  });
+  $('thumbGrid').addEventListener('click', (e) => {
+    const b = e.target.closest('.thumb-btn');
+    if (!b) return;
+    goPage(parseInt(b.dataset.page, 10), false);
+    closeAllPanels();
+  });
+  $('searchBtn').addEventListener('click', () => runSearch($('searchInput').value));
+  $('searchInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runSearch(e.target.value); } });
+  let searchDeb = null;
+  $('searchInput').addEventListener('input', (e) => {
+    clearTimeout(searchDeb);
+    const v = e.target.value;
+    if (!v.trim()) { S.searchSeq++; $('searchResults').innerHTML = ''; $('searchProgress').textContent = ''; return; }
+    if (v.trim().length >= 2) searchDeb = setTimeout(() => runSearch(v), 450);
+  });
+  $('searchResults').addEventListener('click', (e) => {
+    const it = e.target.closest('.sr-item');
+    if (!it) return;
+    goPage(parseInt(it.dataset.page, 10), false);
+    closeAllPanels();
+  });
+
+  // admin
+  $('adClose').addEventListener('click', closeAdmin);
+  $('adLock').addEventListener('click', lockAdmin);
+  $('adminBackdrop').addEventListener('click', closeAdmin);
+  $('stLock').addEventListener('click', lockAdmin);
+  document.querySelectorAll('.ad-tab').forEach((b) => b.addEventListener('click', () => setAdminTab(b.dataset.tab)));
+
+  $('pinOk').addEventListener('click', submitPin);
+  $('pinCancel').addEventListener('click', () => $('pinModal').classList.remove('open'));
+  $('pinModal').addEventListener('click', (e) => { if (e.target === $('pinModal')) $('pinModal').classList.remove('open'); });
+  $('pinInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submitPin(); } });
+
+  // upload
+  $('dropZone').addEventListener('click', () => $('pdfFile').click());
+  $('dropZone').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('pdfFile').click(); } });
+  $('dropZone').addEventListener('dragover', (e) => { e.preventDefault(); $('dropZone').classList.add('drag'); });
+  $('dropZone').addEventListener('dragleave', () => $('dropZone').classList.remove('drag'));
+  $('dropZone').addEventListener('drop', (e) => {
+    e.preventDefault(); $('dropZone').classList.remove('drag');
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) handleFile(f);
+  });
+  $('pdfFile').addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; if (f) handleFile(f); e.target.value = ''; });
+  $('upTocAdd').addEventListener('click', () => appendTocRow('upTocRows'));
+  $('edTocAdd').addEventListener('click', () => appendTocRow('edTocRows'));
+  $('upTocRows').addEventListener('click', (e) => { const b = e.target.closest('.toc-del'); if (b) b.closest('.toc-edit-row').remove(); });
+  $('edTocRows').addEventListener('click', (e) => { const b = e.target.closest('.toc-del'); if (b) b.closest('.toc-edit-row').remove(); });
+  $('upSubmit').addEventListener('click', submitUpload);
+  $('upReset').addEventListener('click', resetUploadForm);
+
+  // manage
+  $('mgList').addEventListener('click', onManageClick);
+  $('btnSync').addEventListener('click', syncDrive);
+  $('btnFolder').addEventListener('click', (e) => { if (!S.folderUrl) { e.preventDefault(); toast('드라이브 폴더 주소를 불러오지 못했어요'); } else { $('btnFolder').href = S.folderUrl; } });
+
+  // edit modal
+  $('edClose').addEventListener('click', () => $('editModal').classList.remove('open'));
+  $('edCancel').addEventListener('click', () => $('editModal').classList.remove('open'));
+  $('edSave').addEventListener('click', saveEdit);
+  $('editModal').addEventListener('click', (e) => { if (e.target === $('editModal')) $('editModal').classList.remove('open'); });
+
+  // settings
+  $('stSave').addEventListener('click', saveSettings);
+
+  // confirm
+  $('cfOk').addEventListener('click', () => closeConfirm(true));
+  $('cfCancel').addEventListener('click', () => closeConfirm(false));
+  $('confirmModal').addEventListener('click', (e) => { if (e.target === $('confirmModal')) closeConfirm(false); });
+
+  // keyboard
+  document.addEventListener('keydown', onKeyDown);
+
+  // resize + hash
+  window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(onResize, 220); });
+  window.addEventListener('orientationchange', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(onResize, 320); });
+  window.addEventListener('popstate', onHashChange);
+  window.addEventListener('hashchange', onHashChange);
+}
+
+function onKeyDown(ev) {
+  const tag = (ev.target && ev.target.tagName) || '';
+  const inField = (tag === 'INPUT' && ev.target.type !== 'range' && ev.target.type !== 'checkbox') || tag === 'TEXTAREA' || tag === 'SELECT';
+
+  if ($('pinModal').classList.contains('open')) {
+    if (ev.key === 'Escape') { $('pinModal').classList.remove('open'); ev.preventDefault(); }
+    return; // Enter handled by input's own handler
+  }
+  if ($('editModal').classList.contains('open') || $('confirmModal').classList.contains('open')) {
+    if (ev.key === 'Escape') { closeModals(); ev.preventDefault(); }
+    return;
+  }
+  if ($('adminDrawer').classList.contains('open') && ev.key === 'Escape' && !inField) { closeAdmin(); return; }
+
+  if (!$('reader').classList.contains('show')) return;
+  if (inField) return;
+  if (ev.key === 'ArrowRight' || ev.key === 'PageDown') { ev.preventDefault(); nextPage(); }
+  else if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') { ev.preventDefault(); prevPage(); }
+  else if (ev.key === 'Home') { ev.preventDefault(); goPage(1, false); }
+  else if (ev.key === 'End') { ev.preventDefault(); goPage(S.numPages, false); }
+  else if (ev.key === 'Escape') {
+    if (anyPanelOpen()) closeAllPanels();
+    else if ($('adminDrawer').classList.contains('open')) closeAdmin();
+    else closeReader();
+  }
+}
+
+/* ─────────────────────────  Init  ───────────────────────── */
+
+async function init() {
+  bindEvents();
+  $('grid').innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
+  try {
+    const saved = localStorage.getItem(STORE_PIN);
+    if (saved) {
+      try {
+        const r = await apiPost({ action: 'verify_pin', pin: saved });
+        if (r && r.ok) { S.admin = true; S.pin = saved; }
+        else localStorage.removeItem(STORE_PIN);
+      } catch (e) {}
+    }
+  } catch (e) {}
+  try {
+    await refreshLibrary(false);
+  } catch (e) {
+    showLibError(e);
+  }
+  const parsed = parseHash();
+  if (parsed) openReader(parsed.id, parsed.page, { fromHash: true });
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+</script>
+</body>
+</html>
